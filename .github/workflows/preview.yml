@@ -1,7 +1,8 @@
 # Builds every pull request and posts a preview link on it:
 #   https://biratdhungana.github.io/umdat_proto/pr-preview/pr-<number>/
 # The preview is removed when the pull request is closed or merged.
-# The "build" job is also the check that must pass before a pull request can be merged.
+# The "build" job is the check that must pass before a pull request can be merged.
+# Publishing the preview is a separate job, so a hiccup there never blocks a merge.
 name: Pull request preview
 
 on:
@@ -18,6 +19,24 @@ concurrency:
 
 jobs:
   build:
+    if: github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install and build
+        run: |
+          npm ci
+          npm run build
+
+  preview:
+    needs: build
+    if: always() && (github.event.action == 'closed' || needs.build.result == 'success')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -35,6 +54,20 @@ jobs:
           npm run build
 
       - name: Publish or remove the preview
+        id: publish
+        continue-on-error: true
+        uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: ./dist/
+
+      # The live-site deploy (or another preview) can update gh-pages at the same moment,
+      # which can make the step above fail. Wait, then try once more.
+      - name: Wait before retrying
+        if: steps.publish.outcome == 'failure'
+        run: sleep 30
+
+      - name: Publish or remove the preview (retry)
+        if: steps.publish.outcome == 'failure'
         uses: rossjrw/pr-preview-action@v1
         with:
           source-dir: ./dist/

@@ -15,16 +15,21 @@ Open a pull request from the `rebuild-readable-source` branch. About two minutes
 
 If a workflow fails with a permissions error: **Settings → Actions → General → Workflow permissions → Read and write permissions**.
 
+The deploy and the preview both write to `gh-pages`. If they collide, each retries once by itself. If a deploy still fails, open it in the **Actions** tab and click **Re-run jobs**.
+
 ## 3. Protect `main`
 
-**Settings → Branches → Add branch ruleset** (or **Add classic branch protection rule**) for `main`:
+1. **Settings** (top of the repository) → **Rules → Rulesets** in the left menu → **New ruleset → New branch ruleset**.
+2. **Ruleset name:** `Protect main`. **Enforcement status:** Active.
+3. **Bypass list → Add bypass → Repository admin**, then set it to **For pull requests only**. This lets you merge your own pull requests, which nobody else can approve, without allowing direct pushes to `main`.
+4. **Target branches → Add target → Include default branch.**
+5. Under **Branch rules**, tick:
+   - **Restrict deletions** and **Block force pushes** (usually ticked already)
+   - **Require a pull request before merging**, then set **Required approvals** to 1 and tick **Dismiss stale pull request approvals when new commits are pushed** and **Require review from Code Owners** (`.github/CODEOWNERS` names you)
+   - **Require status checks to pass**, then **Add checks**, type `build` and pick **build** (GitHub Actions)
+6. Click **Create**.
 
-- Require a pull request before merging
-- Require approvals: 1, and require review from Code Owners (`.github/CODEOWNERS` names you)
-- Require status checks to pass: **build** (from the Pull request preview workflow). It appears in the list after the first pull request has run.
-- Block force pushes
-
-Nothing can then reach `main`, and so the live site, without your approval and a successful build. You can keep the admin bypass for your own quick fixes.
+Nothing can then reach `main`, and so the live site, without your approval and a successful build.
 
 ## 4. Add the team
 

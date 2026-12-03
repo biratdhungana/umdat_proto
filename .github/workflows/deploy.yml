@@ -32,6 +32,22 @@ jobs:
           npm run build
 
       - name: Publish to gh-pages
+        id: publish
+        continue-on-error: true
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: dist
+          branch: gh-pages
+          clean-exclude: pr-preview/
+
+      # Merging a pull request also removes its preview from gh-pages at the same moment,
+      # which can make the push above fail. Wait, then try once more.
+      - name: Wait before retrying
+        if: steps.publish.outcome == 'failure'
+        run: sleep 30
+
+      - name: Publish to gh-pages (retry)
+        if: steps.publish.outcome == 'failure'
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           folder: dist
