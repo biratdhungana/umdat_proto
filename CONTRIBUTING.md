@@ -6,7 +6,7 @@ This guide is for everyone on the team, including people who don't code. Your AI
 
 1. Take a Trello card that Birat has moved to **In Progress**.
 2. Create a branch for that card.
-3. Ask your AI tool to make the change, using the prompt below.
+3. Ask your AI tool to make the change and update `context.md` to match, using the prompt below.
 4. Open a pull request. GitHub posts a preview link on it.
 5. Check the preview. Birat reviews and merges, and the live site updates.
 
@@ -47,17 +47,27 @@ Why (feedback or decision behind it): ___
 Rules: change only what this card needs. Update English and French text together.
 Keep keyboard shortcuts working. Don't add libraries, outside scripts or links.
 Don't reformat or rename code you weren't asked to change.
-When you're done, list the files you changed and tell me how to see the change
-on screen.
+
+After the change, follow section 12 of context.md: update context.md and any other
+documentation your change made out of date (file map, screens, shortcuts, data,
+smoke test, the comment at the top of a changed file). Edit only the lines that
+need it, and don't add dates or change-log notes.
+
+When you're done, list every file you changed, including documentation, and tell
+me how to see the change on screen. If no documentation needed updating, say so.
 ```
 
 If the AI's answer touches many files or looks much bigger than the card, ask it to explain why before you accept it.
+
+If you're using a chat AI (Option B), paste the updated parts of `context.md` back into the web editor as well as the code.
 
 ### 4. Check it
 - With Node.js: run `npm run dev` and open http://localhost:5173.
 - Without it: open the pull request (step 5) and wait for the preview link.
 
 Walk through the smoke test in `context.md` (section 11), plus the screen you changed in French (Shift L) and dark mode (Shift D).
+
+Then read the parts of `context.md` that cover the area you changed (for example the screens list or the shortcuts table) and check that they describe the new behaviour.
 
 ### 5. Open a pull request
 Commit with a short message that says what changed ("Rename 'programs' to 'files' on Select files"), push the branch, and open a pull request. Fill in the template and paste the Trello card link.
@@ -77,6 +87,7 @@ Birat reviews every pull request. If he asks for changes, make them on the same 
 ## Please don't
 
 - edit `dist/` or paste in a compiled `index.html`
+- leave `context.md` describing the old behaviour after you've changed it
 - put several cards in one pull request
 - merge your own pull request (only Birat merges)
 - add real data, real company names, or names or details of interview or test participants. The repository is public.

@@ -1,6 +1,6 @@
 # UMDAT prototype: context for AI tools
 
-Read this whole file before you change anything. It explains what the prototype is, how the code is organised, where to make each kind of change, and the rules every change must follow.
+Read this whole file before you change anything. It explains what the prototype is, how the code is organised, where to make each kind of change, and the rules every change must follow. If your change makes anything in this file out of date, update it in the same pull request (section 12).
 
 ## 1. What this is
 
@@ -15,7 +15,7 @@ The prototype shows one workspace where an analyst can work through validation f
 
 ## 2. Rules for every change
 
-1. **Edit files in `src/` only.** Never edit `dist/`. Never paste in a compiled `index.html` from the live site. The root `index.html` is only the page shell.
+1. **Prototype code lives in `src/`.** Never edit `dist/`. Never paste in a compiled `index.html` from the live site. The root `index.html` is only the page shell. Outside `src/`, only touch the documentation files listed in section 12, and only to keep them accurate.
 2. **Change only what the request asks for.** Don't reformat, rename or "clean up" code you were not asked to touch. Small changes are easier to review and less likely to clash with teammates' work.
 3. **English and French, always.** All on-screen text lives in `src/i18n/` (and a few component files). If you add or change text, do it in both `en` and `fr`. French is machine-drafted, so mention new French text in the pull request.
 4. **Keep it keyboard-first.** Don't break existing shortcuts (section 7). If you add or change one, also update the keyboard help overlay (`vmHelp` in `src/app/controller/viewModel.js`) and the footer hints (`footKeys`, same file).
@@ -24,6 +24,7 @@ The prototype shows one workspace where an analyst can work through validation f
 7. **No generative AI features in v1.** This is a deliberate product decision (section 9).
 8. **Keep the Canada.ca look.** Reuse the existing CSS variables and classes in `src/styles/app.css` instead of adding new colours or fonts.
 9. **Check your work.** Run `npm run build` if you can, and walk through the smoke test (section 11). If you can't run it, the pull request builds a preview link for you to check.
+10. **Leave the documentation accurate.** Before you finish, check this file and the other documentation (section 12) against your change. Update anything that is now wrong or missing, such as new or renamed files, screens, shortcuts, data, decisions or smoke-test steps. The next person's AI tool will trust what it reads here.
 
 ## 3. Tech stack
 
@@ -59,6 +60,14 @@ App (extends AppController)
 ### File map
 
 ```
+context.md                     this file: everything an AI tool needs; keep it accurate
+AGENTS.md, CLAUDE.md,          point AI tools to this file (keep the four identical)
+GEMINI.md, .github/copilot-instructions.md
+README.md                      overview for people
+CONTRIBUTING.md                how to make a change (for non-coders)
+SETUP.md                       one-time repository setup for the owner
+.github/workflows/             preview link for every pull request; deploy main to GitHub Pages
+.github/pull_request_template.md  checklist shown on every pull request
 index.html                     page shell (title, fonts, #root); not the built site
 src/main.jsx                   loads the CSS and mounts <App />
 src/app/
@@ -214,18 +223,47 @@ Run this after every change, locally (`npm run dev`) or on the pull request's pr
 5. Press Shift L (French) and Shift D (dark) and check the screen you changed in both.
 6. Check the browser console for errors.
 
-## 12. How changes get made (team workflow)
+## 12. Keeping the documentation accurate
+
+This file describes the prototype as it is right now. Any pull request that changes something described here also updates the description, so the documentation never falls behind the code.
+
+| If your change… | Update |
+|---|---|
+| adds, removes, renames or moves a source file | the file map (section 4) and the comment at the top of the file |
+| changes what a file is responsible for | the comment at the top of that file, the file map, and section 5 if the answer to "where do I change this?" moved |
+| adds or changes a screen, step, panel or overlay | section 6, and section 11 if the smoke test no longer works as written |
+| adds or changes a keyboard shortcut | section 7, the help overlay (`vmHelp`) and the footer hints (`footKeys`) |
+| changes the synthetic data in a way people will notice (flags, reason codes, programs, scenario dates) | section 8 |
+| adds a CSS variable or changes what one is for | section 10 |
+| adds a library or outside resource (only with Birat's approval) | section 3, with the reason in section 9 |
+| introduces a new term | section 14 |
+| changes how to install, run or build | section 3 and `README.md` |
+| changes how the team works (branches, previews, reviews) | section 13, `CONTRIBUTING.md` and the pull request template (Birat decides) |
+| makes or reverses a product decision | section 9 (Birat decides) |
+
+How to update:
+
+- Edit only the lines your change affects. Don't rewrite or reorganise sections, so updates from different pull requests don't clash.
+- Describe the prototype as it now is. Don't add dates, "changed by" notes or a change log here. The history is the list of merged pull requests and their Trello cards.
+- Keep the same plain style: short sentences, file paths in backticks.
+- If nothing in the documentation needs to change (for example a wording tweak or a colour fix), that's fine. Say so in the pull request checklist.
+- If you notice something here that was already wrong, fix it in the same pull request and mention it in the description.
+
+The documentation files are `context.md`, `README.md`, `CONTRIBUTING.md`, `SETUP.md`, the four AI pointer files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, which stay identical), `.github/pull_request_template.md`, and the comment at the top of each source file.
+
+## 13. How changes get made (team workflow)
 
 1. Requests live on the team's Trello board. Birat (product manager) decides what gets built and moves the card to In Progress.
 2. Whoever takes the card creates a branch from an up-to-date `main`, named after the card, for example `card-42-select-files-wording`.
 3. Make the change with your AI tool, following this file. Keep it to that one card.
-4. Open a pull request using the template and link the Trello card. GitHub builds a preview and posts its link on the pull request.
-5. The requester checks the preview. Birat reviews and merges. Merging to `main` updates the live site in a few minutes.
-6. If GitHub says your branch is out of date or has conflicts, update it from `main` before asking for review. Your AI tool can help.
+4. Update `context.md` and any other documentation the change affects (section 12), on the same branch.
+5. Open a pull request using the template and link the Trello card. GitHub builds a preview and posts its link on the pull request.
+6. The requester checks the preview. Birat reviews the change and the documentation update, then merges. Merging to `main` updates the live site in a few minutes.
+7. If GitHub says your branch is out of date or has conflicts, update it from `main` before asking for review. Your AI tool can help.
 
 Only Birat can merge to `main`. Conflicting requests go to Birat to decide.
 
-## 13. Glossary
+## 14. Glossary
 
 - **SEPH:** Survey of Employment, Payrolls and Hours.
 - **BPS:** Business Payrolls Survey, the survey part of SEPH.
