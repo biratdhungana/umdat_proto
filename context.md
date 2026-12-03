@@ -253,7 +253,7 @@ The documentation files are `context.md`, `README.md`, `CONTRIBUTING.md`, `SETUP
 
 ## 13. How changes get made (team workflow)
 
-1. Requests live on the team's Trello board. Birat (product manager) decides what gets built and moves the card to In Progress.
+1. Requests live on the team's Trello board. The team moves the card to In Progress after it is decided.
 2. Whoever takes the card creates a branch from an up-to-date `main`, named after the card, for example `card-42-select-files-wording`.
 3. Make the change with your AI tool, following this file. Keep it to that one card.
 4. Update `context.md` and any other documentation the change affects (section 12), on the same branch.
