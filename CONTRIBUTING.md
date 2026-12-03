@@ -4,7 +4,7 @@ This guide is for everyone on the team, including people who don't code. Your AI
 
 ## The short version
 
-1. Take a Trello card that Birat has moved to **In Progress**.
+1. Take a Trello card that you are working on and move it to  **In Progress**.
 2. Create a branch for that card.
 3. Ask your AI tool to make the change and update `context.md` to match, using the prompt below.
 4. Open a pull request. GitHub posts a preview link on it.
