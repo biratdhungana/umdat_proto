@@ -32,5 +32,3 @@ npm run build    # writes the single-file site to dist/index.html
 ## Background
 
 Until December 2026 the repository held only a compiled `index.html`, which AI tools could not edit reliably. The prototype was rebuilt from that file as readable source code, then compared with the original in a headless browser: about 3,000 scripted and random interactions in English and French, light and dark, with no differences. The original compiled file is still in the git history (commit `623fdcf`).
-
-One-time repository settings for the owner are in [SETUP.md](SETUP.md).
