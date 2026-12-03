@@ -6,7 +6,7 @@ A clickable, keyboard-first prototype of UMDAT (Unified Metadata-Driven Analytic
 
 ## For the team
 
-- **Want a change?** Add a card to the To Review list on the UMDAT Product Backlog board in Trello. Birat decides what gets built and moves cards to In Progress.
+- **Want a change?** Add a card to the To Review list on the UMDAT Product Backlog board in Trello. Please only work on cards that have been deiced in the sprint. 
 - **Making a change yourself?** Follow [CONTRIBUTING.md](CONTRIBUTING.md). You don't need to know how to code. Your AI tool does the editing, and every pull request gets its own preview link.
 - **Using an AI tool?** Point it at [context.md](context.md). Most coding tools find it automatically through `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` or `.github/copilot-instructions.md`.
 
