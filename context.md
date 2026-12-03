@@ -65,7 +65,6 @@ AGENTS.md, CLAUDE.md,          point AI tools to this file (keep the four identi
 GEMINI.md, .github/copilot-instructions.md
 README.md                      overview for people
 CONTRIBUTING.md                how to make a change (for non-coders)
-SETUP.md                       one-time repository setup for the owner
 .github/workflows/             preview link for every pull request; deploy main to GitHub Pages
 .github/pull_request_template.md  checklist shown on every pull request
 index.html                     page shell (title, fonts, #root); not the built site
@@ -249,7 +248,7 @@ How to update:
 - If nothing in the documentation needs to change (for example a wording tweak or a colour fix), that's fine. Say so in the pull request checklist.
 - If you notice something here that was already wrong, fix it in the same pull request and mention it in the description.
 
-The documentation files are `context.md`, `README.md`, `CONTRIBUTING.md`, `SETUP.md`, the four AI pointer files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, which stay identical), `.github/pull_request_template.md`, and the comment at the top of each source file.
+The documentation files are `context.md`, `README.md`, `CONTRIBUTING.md`, the four AI pointer files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, which stay identical), `.github/pull_request_template.md`, and the comment at the top of each source file.
 
 ## 13. How changes get made (team workflow)
 
