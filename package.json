@@ -1,0 +1,27 @@
+{
+  "name": "umdat-prototype",
+  "private": true,
+  "version": "1.0.0",
+  "description": "UMDAT concept prototype for the Statistics Canada SEPH validation team (Queen’s MDPM capstone, Team COBOL).",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "format": "prettier --write src",
+    "check-format": "prettier --check src"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.1",
+    "vite-plugin-singlefile": "^2.3.4",
+    "prettier": "^3.10.1"
+  }
+}
