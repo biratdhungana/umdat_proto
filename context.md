@@ -9,7 +9,7 @@ UMDAT (Unified Metadata-Driven Analytical Tool) is a concept prototype built by 
 The prototype shows one workspace where an analyst can work through validation flags, find the cause of a problem, fix it with a documented reason, see the impact on published estimates, and leave a complete audit trail. It is keyboard-first, bilingual (English and French) and styled like Canada.ca.
 
 - **Live site:** https://biratdhungana.github.io/umdat_proto/
-- **All data is synthetic.** Every screen says it is a concept prototype, not an official Statistics Canada system.
+- **All data is synthetic.** The keyboard help overlay (?) says it is a concept prototype, not an official Statistics Canada system.
 - **No back end.** Everything runs in the browser. Nothing is saved between page loads.
 - **Desktop only.** The layout has a minimum width of 1100 px.
 
