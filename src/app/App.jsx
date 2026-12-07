@@ -206,10 +206,6 @@ export class App extends AppController {
                 </span>
               ))}
           </div>
-          <span className="syn" title={t.synthetic}>
-            <span className="synL">{t.synthetic}</span>
-            <span className="synS">{t.syntheticShort}</span>
-          </span>
           <CanadaWordmark
             label={
               vm.state.lang === 'fr'

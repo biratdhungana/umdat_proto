@@ -1792,17 +1792,6 @@ button.qq:hover {
   gap: 3px;
   display: inline-flex;
 }
-.syn {
-  font-size: calc(12px * var(--ts, 1));
-  color: var(--faint);
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  min-width: 0;
-  overflow: hidden;
-}
-.synS {
-  display: none;
-}
 .app .dlink {
   font-size: calc(13px * var(--ts, 1));
   color: var(--accTx);
@@ -2030,14 +2019,6 @@ button.qq:hover {
     transition: none;
   }
 }
-@media (width<=1560px) {
-  .synL {
-    display: none;
-  }
-  .synS {
-    display: inline;
-  }
-}
 @media (width<=1420px) {
   .L-fr .tp.j .lbl,
   .L-fr .ctx {
@@ -2068,8 +2049,7 @@ button.qq:hover {
     gap: 8px;
   }
   .tp.j .lbl,
-  .ctx,
-  .L-fr .syn {
+  .ctx {
     display: none;
   }
   .frow .l1 {
@@ -2088,8 +2068,7 @@ button.qq:hover {
 }
 @media (width<=1240px) {
   .bs,
-  .L-fr .tp.au .lbl,
-  .syn {
+  .L-fr .tp.au .lbl {
     display: none;
   }
   .fcgrid {

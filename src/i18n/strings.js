@@ -353,7 +353,6 @@ export var STRINGS = {
     tLinkOn: 'Will answer Q-07 on commit',
     tLinkOff: 'Q-07 will stay open',
     synthetic: 'Concept prototype · synthetic data · not an official Statistics Canada system',
-    syntheticShort: 'Synthetic data · concept prototype',
     denseLink: 'Dense analyst view →',
     k_move: 'Move',
     k_open: 'Open',
@@ -799,7 +798,6 @@ export var STRINGS = {
     tLinkOff: 'Q-07 restera ouverte',
     synthetic:
       'Prototype conceptuel · données synthétiques · pas un système officiel de Statistique Canada',
-    syntheticShort: 'Données synthétiques · prototype conceptuel',
     denseLink: 'Vue analyste détaillée →',
     k_move: 'Déplacer',
     k_open: 'Ouvrir',
