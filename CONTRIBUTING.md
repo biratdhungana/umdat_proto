@@ -29,7 +29,7 @@ One card = one branch = one pull request. Small changes are easier to check and 
 In GitHub Desktop, choose **Fetch origin**, then **Pull**. Teammates' changes land in `main` all the time, and starting from an old copy is the most common cause of conflicts.
 
 ### 2. Create a branch
-Name it after the card, for example `card-42-select-files-wording`. In GitHub Desktop: **Branch → New branch**. In the web editor: click the branch name at the bottom left and choose **Create a new branch**.
+Name it after the change, for example `select-files-wording`. In GitHub Desktop: **Branch → New branch**. In the web editor: click the branch name at the bottom left and choose **Create a new branch**.
 
 ### 3. Ask your AI tool
 Copy this prompt and fill in the blanks:
@@ -38,7 +38,7 @@ Copy this prompt and fill in the blanks:
 You are editing the UMDAT prototype. Before changing anything, read context.md
 in this repository and follow its rules.
 
-Trello card: #___  (link: ___)
+Trello card: ___  (title or link)
 Screen / step: ___
 What it does now: ___
 What it should do instead: ___
