@@ -139,7 +139,7 @@ To find where something on screen comes from, search the code for its English te
 
 ## 6. The screens, in order
 
-1. **Sign in** (`screens/LoginPage.jsx`): the demo credentials are pre-filled (`a.analyst@statcan.gc.ca` / `1234`). Any other values show an error.
+1. **Sign in** (`screens/LoginPage.jsx`): the demo credentials are pre-filled (`a.analyst@statcan.gc.ca` / `1234`). Any other values show an error. The footer shows the name Anna Michelle Mercado at the bottom left on this screen only (`ft-name` in `src/app/App.jsx`).
 2. **Welcome** (`screens/WelcomePage.jsx`): shows today's date and a button to continue to file selection.
 3. **Select files** (`screens/SelectFilesScreen.jsx`): pick a program and period, then a first file (bronze, silver or gold) and a second file to compare it with. The app checks that the pair can be matched (for example on enterprise ID) and opens the validation queue. Work already in progress can be resumed, exited or deleted here.
 4. **Queue** (`views/QueueView.jsx`): validation flags sorted by priority (High, Medium, Low), plus the unit head's question Q-07. Analysts can filter, select several flags as a batch, view merged data, or see "no flags" views.
