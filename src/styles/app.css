@@ -1792,6 +1792,11 @@ button.qq:hover {
   gap: 3px;
   display: inline-flex;
 }
+.ft-name {
+  font-size: calc(12.5px * var(--ts, 1));
+  color: var(--mute);
+  white-space: nowrap;
+}
 .app .dlink {
   font-size: calc(13px * var(--ts, 1));
   color: var(--accTx);

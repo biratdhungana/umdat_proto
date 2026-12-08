@@ -206,6 +206,9 @@ export class App extends AppController {
                 </span>
               ))}
           </div>
+          {!vm.state.settings && vm.state.entry === 'login' && (
+            <span className="ft-name">Anna Michelle Mercado</span>
+          )}
           <CanadaWordmark
             label={
               vm.state.lang === 'fr'
