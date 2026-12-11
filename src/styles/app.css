@@ -47,7 +47,7 @@ body {
   --head: 'Lato', Helvetica, Arial, sans-serif;
   --mono: 'Noto Sans Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   background: var(--bg);
-  min-width: 1100px;
+  min-width: 880px;
   height: 100vh;
   color: var(--tx);
   font-family: var(--sans);
@@ -5274,6 +5274,202 @@ button.qq:hover {
 .idl {
   flex-wrap: wrap;
   row-gap: 3px;
+}
+/*
+ * Fit the screen: the layout adapts to the window size and to browser zoom (zooming in makes
+ * the window narrower and shorter in CSS pixels). --chrome is the height of the header, step
+ * bar, toolbar and footer plus the main area's padding.
+ */
+.app {
+  --chrome: 236px;
+}
+/* Toolbar: when space runs out, first hide the key hints on the pill buttons (the footer and
+   the help overlay still show them), then show Search and Audit trail as icons only. If that is
+   still not enough (long French labels, large text), the longest labels wrap onto two lines. */
+.tb .tbg {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.tb .dd {
+  flex: none;
+  display: flex;
+}
+.tb .reviewed-btn + .dd {
+  flex-shrink: 1;
+  min-width: 0;
+}
+.tb .tp {
+  text-align: left;
+  flex-shrink: 0;
+  height: auto;
+  min-height: 34px;
+}
+.tb .reviewed-btn,
+.tb .tbg:first-child .tp + .tp,
+.tb .reviewed-btn + .dd .tp {
+  flex-shrink: 1;
+}
+.tb .tp > span:not(.kc) {
+  white-space: normal;
+}
+.tb .tp > .kc,
+.tb .tp > .ic,
+.tb .tp > .reviewed-check {
+  flex: none;
+}
+@media (width<=1180px) {
+  .app .tb .tbg .tp > .kc {
+    display: none;
+  }
+  .app .tb .tp {
+    padding-right: 14px;
+  }
+}
+@media (width<=1300px) {
+  .app.ts-l .tb .tbg .tp > .kc,
+  .app.ts-xl .tb .tbg .tp > .kc {
+    display: none;
+  }
+  .app.ts-l .tb .tp,
+  .app.ts-xl .tb .tp {
+    padding-right: 14px;
+  }
+}
+@media (width<=1040px) {
+  .app .tb .tp.j .lbl,
+  .app .tb .tp.au .lbl {
+    display: none;
+  }
+  .app .tb .tp.j,
+  .app .tb .tp.au {
+    padding: 0 12px;
+  }
+}
+@media (width<=1180px) {
+  .app.ts-l .tb .tp.j .lbl,
+  .app.ts-l .tb .tp.au .lbl,
+  .app.ts-xl .tb .tp.j .lbl,
+  .app.ts-xl .tb .tp.au .lbl {
+    display: none;
+  }
+  .app.ts-l .tb .tp.j,
+  .app.ts-l .tb .tp.au,
+  .app.ts-xl .tb .tp.j,
+  .app.ts-xl .tb .tp.au {
+    padding: 0 12px;
+  }
+}
+/* Header and step bar: tighter spacing on narrow screens. */
+@media (width<=1000px) {
+  .hd {
+    gap: 14px;
+  }
+  .hdr {
+    gap: 10px;
+  }
+  .sl,
+  .si {
+    gap: 2px;
+  }
+  .step {
+    gap: 7px;
+    padding: 0 10px 0 6px;
+  }
+  .chev {
+    margin: 0 6px 0 2px;
+  }
+}
+/* Welcome: the message sits below the date and the card grows (the page scrolls) when the window
+   is too short, instead of the text overlapping the date or being cut off. */
+.welcome-hero {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: auto;
+  min-height: max(420px, min(650px, 100vh - 156px));
+  padding: calc(100px * var(--ts, 1)) 40px;
+  display: flex;
+}
+.welcome-content {
+  width: min(690px, 100%);
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+}
+/* Select files: on narrow screens the In progress panel moves below the new pairing. */
+@media (width<=1180px) {
+  .select-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .progress-list > .scroll-viewport {
+    grid-template-columns: repeat(auto-fill, minmax(calc(260px * var(--ts, 1)), 1fr));
+    display: grid;
+  }
+}
+/* Find (record and cell views), Edit and Resolve: on narrow screens the two columns stack, so
+   tables keep room for their labels. */
+@media (width<=1100px) {
+  .frgrid,
+  .fcgrid,
+  .egrid,
+  .rgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app .batch-item-main {
+    grid-template-columns: 22px minmax(0, 1.4fr) minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+  .app .batch-item-main.has-change {
+    grid-template-columns: 22px minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 1fr) auto;
+  }
+}
+/* Queue: the Variable and Status columns grow with the text size, so long words still fit. */
+.fr {
+  grid-template-columns:
+    24px calc(104px * var(--ts, 1)) minmax(0, 1.2fr) minmax(0, 1.35fr) minmax(0, 1.1fr)
+    calc(96px * var(--ts, 1)) calc(116px * var(--ts, 1));
+}
+@media (width<=1300px) {
+  .fr {
+    grid-template-columns:
+      22px calc(92px * var(--ts, 1)) minmax(0, 1.2fr) minmax(0, 1.3fr) minmax(0, 1fr)
+      calc(96px * var(--ts, 1)) calc(100px * var(--ts, 1));
+  }
+}
+/* Queue: the list fills the space above the footer, but keeps room for about four rows on
+   short or zoomed-in screens (the main area scrolls instead). */
+.qgrid {
+  min-height: calc(520px * var(--ts, 1));
+}
+.flags .ftab,
+.flags .merged-table {
+  min-height: calc(150px * var(--ts, 1));
+}
+@media (width<=1180px) {
+  .qgrid {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+}
+/* Narrow or zoomed-in screens: the side panels move below the list. */
+@media (width<=1000px) {
+  .qgrid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    height: auto;
+    min-height: 0;
+  }
+  .card.flags {
+    height: max(calc(100vh - var(--chrome)), calc(520px * var(--ts, 1)));
+    max-height: none;
+  }
+  .qgrid > .col {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    align-items: start;
+    max-height: none;
+    display: grid;
+    overflow: visible;
+  }
 }
 @layer components;
 @layer properties {
