@@ -135,6 +135,13 @@ export class AppController extends React.Component {
         });
       }
     }
+    if (t && t.step !== state.step && this.rootRef.current) {
+      // Start each step at the top: on small or zoomed-in screens the main area scrolls.
+      var main = this.rootRef.current.querySelector('.main');
+      if (main) {
+        main.scrollTop = 0;
+      }
+    }
     if (this.focusReq) {
       var focusReq = this.focusReq;
       this.focusReq = null;

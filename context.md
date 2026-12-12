@@ -11,7 +11,7 @@ The prototype shows one workspace where an analyst can work through validation f
 - **Live site:** https://biratdhungana.github.io/umdat_proto/
 - **All data is synthetic.** The keyboard help overlay (?) says it is a concept prototype, not an official Statistics Canada system.
 - **No back end.** Everything runs in the browser. Nothing is saved between page loads.
-- **Desktop only.** The layout has a minimum width of 1100 px.
+- **Desktop first, fits any window size or zoom.** The layout adapts to the window size, browser zoom and the Settings text size down to a minimum width of 880 px (about 150% zoom on a 1366 px laptop screen); below that the page scrolls sideways. On short or zoomed-in windows the main area scrolls instead of squeezing lists.
 
 ## 2. Rules for every change
 
@@ -142,7 +142,7 @@ To find where something on screen comes from, search the code for its English te
 1. **Sign in** (`screens/LoginPage.jsx`): the demo credentials are pre-filled (`a.analyst@statcan.gc.ca` / `1234`). Any other values show an error.
 2. **Welcome** (`screens/WelcomePage.jsx`): shows today's date and a button to continue to file selection.
 3. **Select files** (`screens/SelectFilesScreen.jsx`): pick a program and period, then a first file (bronze, silver or gold) and a second file to compare it with. The app checks that the pair can be matched (for example on enterprise ID) and opens the validation queue. Work already in progress can be resumed, exited or deleted here.
-4. **Queue** (`views/QueueView.jsx`): validation flags sorted by priority (High, Medium, Low), plus the unit head's question Q-07. Analysts can filter, select several flags as a batch, view merged data, or see "no flags" views.
+4. **Queue** (`views/QueueView.jsx`): validation flags sorted by priority (High, Medium, Low), plus the unit head's question Q-07. Analysts can filter, select several flags as a batch, view merged data, or see "no flags" views. The flag list fills the window height but always keeps room for about four rows; on narrow windows the side panels move below it.
 5. **Find** (`views/FindRecordView.jsx`, `views/FindCellView.jsx`): the record view shows a unit's record, its history and what explains the variation. The cell view starts from an Industry × Geography cell (the Q-07 path) and shows which unit drives the change.
 6. **Edit** (`views/EditView.jsx`): a "You are changing" strip, the suggested fixes, a manual value, the reason code (press R), a note (press N) and, where needed, complete-record editing so that every component behind a total is fixed together.
 7. **Impact** (`views/ImpactView.jsx`): what the change does to the cell and every parent cell.
@@ -208,8 +208,9 @@ The main CSS variables are defined on `.app` in `src/styles/app.css`. Dark-theme
 | `--hi`/`--hiBg`, `--md`/`--mdBg`, `--lo`/`--loBg` | High, Medium, Low priority |
 | `--okc`, `--danger`, `--red` | success, danger, Canada.ca red |
 | `--sans`, `--head`, `--mono` | Noto Sans, Lato, Noto Sans Mono |
+| `--chrome` | height taken by the header, step bar, toolbar, footer and main padding (used to size the queue list on narrow windows) |
 
-Text size follows the `--ts` scale (Settings: medium, large, extra large). The layout is a CSS grid: header, step bar, toolbar, main area and footer.
+Text size follows the `--ts` scale (Settings: medium, large, extra large). The layout is a CSS grid: header, step bar, toolbar, main area and footer. The "Fit the screen" block near the end of `app.css` holds the rules that adapt the layout to narrow, short or zoomed-in windows (`--chrome` is the combined height of the header, step bar, toolbar, footer and the main area's padding). Add new size rules there.
 
 ## 11. Smoke test (about two minutes)
 
@@ -220,7 +221,8 @@ Run this after every change, locally (`npm run dev`) or on the pull request's pr
 3. Open FL-01 and go through Find, Edit, Impact and Resolve with Enter, then commit. You should land back in the queue with FL-01 resolved.
 4. Press A: the new audit entry is at the top.
 5. Press Shift L (French) and Shift D (dark) and check the screen you changed in both.
-6. Check the browser console for errors.
+6. Zoom the browser to 150% (Ctrl + or ⌘ +), or make the window narrow and short, and check the screen you changed still fits without scrolling sideways. Reset the zoom afterwards.
+7. Check the browser console for errors.
 
 ## 12. Keeping the documentation accurate
 
