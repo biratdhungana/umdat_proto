@@ -131,11 +131,13 @@ export class App extends AppController {
                   t,
                   batch,
                   fr,
+                  tb,
                 })}
               {is.findCell &&
                 renderFindCell(this, {
                   t,
                   fc,
+                  tb,
                 })}
               {is.edit &&
                 renderEdit(this, {
@@ -143,12 +145,14 @@ export class App extends AppController {
                   vm,
                   batch,
                   ed,
+                  tb,
                 })}
               {is.impact &&
                 renderImpact(this, {
                   t,
                   batch,
                   im,
+                  tb,
                 })}
               {is.resolve &&
                 renderResolve(this, {

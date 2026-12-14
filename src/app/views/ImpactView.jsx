@@ -1,10 +1,12 @@
 /**
- * Impact step: what the change does to the cell and its parent cells.
+ * Impact step: what the change does to the cell and its parent cells, then the main button
+ * (Continue) at the end of the page.
  */
 import { BatchCard } from '../../components/BatchCard.jsx';
 import { styleFromCss } from '../../utils/display.js';
+import { renderStepActions } from './Toolbar.jsx';
 
-export function renderImpact(app, { t, batch, im }) {
+export function renderImpact(app, { t, batch, im, tb }) {
   return (
     <section className="grid igrid" aria-label={t.st_impact}>
       <BatchCard batch={batch} />
@@ -89,6 +91,7 @@ export function renderImpact(app, { t, batch, im }) {
           <span>{im.lag}</span>
         </div>
       </div>
+      {renderStepActions(tb)}
     </section>
   );
 }

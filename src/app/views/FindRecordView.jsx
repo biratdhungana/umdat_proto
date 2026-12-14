@@ -1,12 +1,14 @@
 /**
- * Find step, record view: the unit's record, history and what explains the variation.
+ * Find step, record view: the unit's record, history and what explains the variation, then the
+ * main button (Choose a fix) at the end of the page.
  */
 import { BatchCard } from '../../components/BatchCard.jsx';
 import { ChangeCard } from '../../components/ChangeCard.jsx';
 import { Dot } from '../../components/Kbd.jsx';
 import { RuleChecks } from '../../components/RuleChecks.jsx';
+import { renderStepActions } from './Toolbar.jsx';
 
-export function renderFindRecord(app, { t, batch, fr }) {
+export function renderFindRecord(app, { t, batch, fr, tb }) {
   return (
     <section className="grid frgrid" aria-label={t.st_find}>
       <BatchCard batch={batch} />
@@ -97,6 +99,7 @@ export function renderFindRecord(app, { t, batch, fr }) {
           </div>
         </div>
       </div>
+      {renderStepActions(tb)}
     </section>
   );
 }

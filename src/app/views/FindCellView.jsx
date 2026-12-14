@@ -1,10 +1,12 @@
 /**
- * Find step, cell view: the Industry × Geography cell and the units that move it (Q-07 path).
+ * Find step, cell view: the Industry × Geography cell and the units that move it (Q-07 path),
+ * then the main button (Open unit) at the end of the page.
  */
 import { Dot } from '../../components/Kbd.jsx';
 import { styleFromCss } from '../../utils/display.js';
+import { renderStepActions } from './Toolbar.jsx';
 
-export function renderFindCell(app, { t, fc }) {
+export function renderFindCell(app, { t, fc, tb }) {
   return (
     <section className="grid fcgrid" aria-label={t.st_find}>
       <div className="card">
@@ -89,6 +91,7 @@ export function renderFindCell(app, { t, fc }) {
           </div>
         </div>
       </div>
+      {renderStepActions(tb)}
     </section>
   );
 }

@@ -3375,6 +3375,13 @@ button.qq:hover {
   padding-top: 16px;
   display: flex;
 }
+/* Find, Edit and Impact: the main button at the end of the page, placed like Create queue. */
+.step-actions {
+  border-top: 1px solid var(--line);
+  justify-content: flex-end;
+  padding-top: 16px;
+  display: flex;
+}
 .select-actions .cta.dis {
   opacity: 0.45;
   cursor: not-allowed;

@@ -1,12 +1,13 @@
 /**
  * Edit step: "You are changing" strip, fix options, manual value, reason code, note and the
- * complete-record editor.
+ * complete-record editor, then the main button (Preview impact) at the end of the page.
  */
 import { BatchCard } from '../../components/BatchCard.jsx';
 import { ReasonPicker } from '../../components/ReasonPicker.jsx';
 import { RuleChecks } from '../../components/RuleChecks.jsx';
+import { renderStepActions } from './Toolbar.jsx';
 
-export function renderEdit(app, { t, vm, batch, ed }) {
+export function renderEdit(app, { t, vm, batch, ed, tb }) {
   return (
     <section className="grid egrid" aria-label={t.st_edit}>
       <BatchCard batch={batch} />
@@ -139,6 +140,7 @@ export function renderEdit(app, { t, vm, batch, ed }) {
         </div>
       </div>
       <RuleChecks rc={ed.record} t={t} firstRef={vm.refs.rec0} onDone={() => app.focusRoot()} />
+      {renderStepActions(tb)}
     </section>
   );
 }

@@ -86,7 +86,8 @@ src/app/
     viewModelSteps.js          view model for Edit, Impact, Resolve and "reviewed, no change"
   views/
     Header.jsx                 brand, freeze day, clock, EN/FR and light/dark switches, profile menu
-    Toolbar.jsx                Back, Cancel, Exit, Link, Filter, Jump, Audit, main action button
+    Toolbar.jsx                Back, Cancel, Exit, Link, Filter, Jump, Audit, main action button;
+                               renderStepActions() puts the main button at the end of Find, Edit and Impact
     SelectFilesView.jsx        connects the Select files screen to the controller
     QueueView.jsx              Queue step
     FindRecordView.jsx         Find step, record view
@@ -146,7 +147,9 @@ To find where something on screen comes from, search the code for its English te
 5. **Find** (`views/FindRecordView.jsx`, `views/FindCellView.jsx`): the record view shows a unit's record, its history and what explains the variation. The cell view starts from an Industry × Geography cell (the Q-07 path) and shows which unit drives the change.
 6. **Edit** (`views/EditView.jsx`): a "You are changing" strip, the suggested fixes, a manual value, the reason code (press R), a note (press N) and, where needed, complete-record editing so that every component behind a total is fixed together.
 7. **Impact** (`views/ImpactView.jsx`): what the change does to the cell and every parent cell.
-8. **Resolve** (`views/ResolveView.jsx`): review, link the change to Q-07 if relevant, and commit. Committing writes an audit entry and returns to the queue. "Reviewed, no change" is a variant for flags that need no correction.
+8. **Resolve** (`views/ResolveView.jsx`): review, link the change to Q-07 if relevant, and commit. Committing writes an audit entry and shows a "resolved" confirmation with a Back to queue button (Enter). "Reviewed, no change" is a variant for flags that need no correction.
+
+On Find, Edit and Impact the main button (Choose a fix, Preview impact, Continue) sits at the bottom right of the page, under a divider line, like Create queue on Select files and Open on the Queue. On the other steps it stays at the right end of the toolbar. Enter works the same either way.
 
 Also available from anywhere: the **audit trail** drawer (A), **Jump to record** (Ctrl K or ⌘ K), **keyboard help** (?), **Settings** (profile menu), **Start over** (Ctrl Q), English/French and light/dark.
 
@@ -218,7 +221,7 @@ Run this after every change, locally (`npm run dev`) or on the pull request's pr
 
 1. Sign in, then continue to Select files.
 2. Pick a first file and a second file, wait for the match message, and click Create queue.
-3. Open FL-01 and go through Find, Edit, Impact and Resolve with Enter, then commit. You should land back in the queue with FL-01 resolved.
+3. Open FL-01 and go through Find, Edit, Impact and Resolve with Enter, then commit. You should see "FL-01 resolved"; press Enter to go back to the queue, where FL-01 is resolved.
 4. Press A: the new audit entry is at the top.
 5. Press Shift L (French) and Shift D (dark) and check the screen you changed in both.
 6. Zoom the browser to 150% (Ctrl + or ⌘ +), or make the window narrow and short, and check the screen you changed still fits without scrolling sideways. Reset the zoom afterwards.
