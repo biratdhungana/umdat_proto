@@ -4,7 +4,7 @@
  */
 import { FREQUENCIES } from '../data/reference.js';
 import { STRINGS } from '../i18n/strings.js';
-import { NBSP, fixedAbs, fmtDec, fmtInt, fmtMoney, fmtPct, isNum } from './format.js';
+import { NBSP, fixedAbs, fmtDec, fmtInt, fmtMoney, fmtPct, fmtSigned, isNum } from './format.js';
 
 export function fmtByVariable(e, t, n) {
   return e === 'EMP' ? fmtInt(t, n) : e === 'AWE' ? fmtMoney(t, n) : fmtDec(t, 1, n);
@@ -25,23 +25,25 @@ export function fmtTyped(item, t) {
   var r = item[1];
   return r === 'int'
     ? fmtInt(n, t)
-    : r === 'd1'
-      ? fmtDec(n, 1, t)
-      : r === 'd2'
-        ? fmtDec(n, 2, t)
-        : r === 'd3'
-          ? fmtDec(n, 3, t)
-          : r === 'money'
-            ? fmtMoney(n, t)
-            : r === 'pf'
-              ? FREQUENCIES[n][t]
-              : String(n);
+    : r === 'sint'
+      ? fmtSigned(n, t)
+      : r === 'd1'
+        ? fmtDec(n, 1, t)
+        : r === 'd2'
+          ? fmtDec(n, 2, t)
+          : r === 'd3'
+            ? fmtDec(n, 3, t)
+            : r === 'money'
+              ? fmtMoney(n, t)
+              : r === 'pf'
+                ? FREQUENCIES[n][t]
+                : String(n);
 }
 export function fmtRecordField(e, value, lang) {
   return isNum(value)
     ? e === 'pay' || e === 'ppay'
       ? fmtDec(value, 2, lang)
-      : e === 'awe'
+      : e === 'awe' || e === 'pawe'
         ? fmtMoney(value, lang)
         : e === 'hpe'
           ? fmtDec(value, 1, lang)

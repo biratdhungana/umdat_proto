@@ -1,6 +1,7 @@
 /**
  * Math for complete-record editing: splitting a total across employee groups, derived values
- * (average weekly earnings, hours per employee, payroll ratio) and number comparison.
+ * (average weekly earnings, hours per employee, PD7 average monthly earnings, payroll ratio) and
+ * number comparison.
  */
 import { isNum } from './format.js';
 
@@ -52,12 +53,18 @@ export function prorateRecord(e, t) {
     hrs: Math.round(e.hrs * n),
   };
 }
+// e is the BPS record, t the PD7 record for the same month. Payroll is in thousands of dollars,
+// so × 1,000 gives dollars. The payroll ratio compares earnings per employee: BPS average
+// weekly earnings ÷ PD7 average monthly earnings.
 export function derivedValues(e, t) {
   var n = isNum(e.emp) && e.emp > 0;
+  var awe = n && isNum(e.pay) ? (e.pay * 1000) / e.emp : NaN;
+  var pawe = t && isNum(t.emp) && t.emp > 0 && isNum(t.pay) ? (t.pay * 1000) / t.emp : NaN;
   return {
-    awe: n && isNum(e.pay) ? (e.pay * 1000) / e.emp : NaN,
+    awe: awe,
     hpe: n && isNum(e.hrs) ? e.hrs / e.emp : NaN,
-    ratio: t && isNum(e.pay) ? e.pay / t.pay : NaN,
+    pawe: pawe,
+    ratio: isNum(awe) && isNum(pawe) && pawe > 0 ? awe / pawe : NaN,
   };
 }
 export function sameNumber(value, value2) {

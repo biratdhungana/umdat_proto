@@ -272,7 +272,7 @@ export const findViewModelMethods = {
       });
     }
     function D(e, t, n, r) {
-      return r === 'awe' || r === 'hpe' || r === 'ratio'
+      return r === 'awe' || r === 'hpe' || r === 'ratio' || r === 'pawe'
         ? t[r]
         : r === 'pemp'
           ? n
@@ -373,7 +373,7 @@ export const findViewModelMethods = {
       {
         id: 'ref',
         label: t.recRef + (pd7 ? '' : ' · ' + t.pd7None),
-        rows: ['pemp', 'ppay'].map(function (item) {
+        rows: ['pemp', 'ppay', 'pawe'].map(function (item) {
           return O(item, 'ref');
         }),
       },

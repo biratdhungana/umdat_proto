@@ -178,14 +178,14 @@ These are listed in the in-app help overlay (`vmHelp`) and handled in `src/app/c
 ## 8. Data and scenario
 
 - **Scenario:** Freeze Day 3 of 5 for August preliminary estimates. Dates are calculated from the browser's current date (`calendar` in `src/utils/dates.js`), so the demo always looks current. Cut-in and release times are defined in the same file.
-- **Flags** (`src/data/flags.js`): FL-01 to FL-13, each with a priority, a type (BPS vs PD7 mismatch, dollars vs thousands, missing movement, imputed value, filing-frequency change, hours outlier), suggested fixes (`opts`) and a micro record (`src/data/records.js`). After the list is defined, code in the same file adds the manual-entry option, attaches records, sorts by priority and builds lookups.
+- **Flags** (`src/data/flags.js`): FL-01 to FL-13, each with a priority, a type (BPS vs PD7 mismatch, dollars vs thousands, missing movement, imputed value, filing-frequency change, hours outlier), suggested fixes (`opts`) and a micro record (`src/data/records.js`). Each flag names the check that raised it (`check`, shown as "Raised … by the …"): FL-01, FL-07 and FL-11 come from the BPS–PD7 employee count check (counts more than 10% apart), and FL-13 from the payroll ratio check. After the list is defined, code in the same file adds the manual-entry option, attaches records, sorts by priority and builds lookups.
 - **Q-07** (`src/data/question.js`): a question from Diane Tremblay, the fictional unit head, about a 3.1% employment jump in NAICS 2361 · Ontario. `src/data/cellUnits.js` lists the units in that cell.
 - **Cells** (`src/data/cells.js`): published estimates keyed like `EMP|2361|ON` (variable | NAICS | province).
 - **Reason codes** (`src/data/reference.js`): DUPL, UNIT, IMPUT, CONF, PAYFQ, ACCEPT, OTHER.
 - **Programs and files** (`src/data/programs.js`): BPS (the team edits it) and PD7 and LFS (view only), three reference periods, and bronze (as received), silver (in progress) and gold (validated) files.
 - **Audit trail** (`src/data/audit.js`): entries that exist when the demo starts. New commits are added in the app's state.
 
-Terms used in the code: `cur` is the current value, `opts` the fix options, `rec` a micro record (`h`, `s`, `o` = hourly, salaried and other employees; `pay` = payroll; `hrs` = hours), `ly` last year, `v` the variable (`EMP`, `AWE`, `HRS`), `pri` the priority, `act` the item currently open.
+Terms used in the code: `cur` is the current value, `opts` the fix options, `rec` a micro record (`h`, `s`, `o` = hourly, salaried and other employees; `pay` = payroll; `hrs` = hours), `ly` last year, `pawe` PD7 average monthly earnings, `v` the variable (`EMP`, `AWE`, `HRS`), `pri` the priority, `act` the item currently open.
 
 ## 9. Product decisions to respect
 
@@ -279,5 +279,6 @@ Only Birat can merge to `main`. Conflicting requests go to Birat to decide.
 - **Flag:** a record that a validation rule says needs review.
 - **Imputation:** a value the system filled in or replaced automatically.
 - **PvR:** preliminary versus revised estimates.
+- **Payroll ratio:** BPS average weekly earnings ÷ PD7 average monthly earnings (PD7 monthly payroll × 1,000 ÷ PD7 employees). It normally sits near 0.23; the edit rule expects 0.18 to 0.28. Calculated in `derivedValues()` in `src/utils/recordMath.js`.
 - **CARS:** Statistics Canada's access-control system.
 - **Protected B:** a Government of Canada security level for sensitive information.
