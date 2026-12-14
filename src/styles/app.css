@@ -2739,6 +2739,38 @@ button.qq:hover {
 .priority-guide .pri {
   justify-self: start;
 }
+/* Queue: each priority label is a link to the guide, which is highlighted when one is clicked. */
+.pri-link {
+  font-family: inherit;
+  cursor: pointer;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pri-link:hover,
+.pri-link:focus-visible {
+  text-decoration-thickness: 2px;
+  box-shadow: 0 0 0 1.5px currentColor;
+}
+.priority-guide {
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.priority-guide.flash {
+  border-color: var(--acc);
+  box-shadow: 0 0 0 3px var(--accLine);
+}
+.priority-guide li {
+  transition: background 0.3s;
+}
+.priority-guide li.on {
+  background: var(--accBg);
+  border-radius: 8px;
+  margin: 0 -8px;
+  padding-left: 8px;
+  padding-right: 8px;
+}
 .priority-guide p {
   color: var(--mute);
   font-size: calc(12.5px * var(--ts, 1));

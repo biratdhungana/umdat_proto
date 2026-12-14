@@ -63,6 +63,7 @@ export class AppController extends React.Component {
       lastFlagIdx: 0,
       filter: 'all',
       expanded: {},
+      priFlash: null,
       audScope: null,
       menu: null,
       menuIdx: 0,
@@ -116,6 +117,7 @@ export class AppController extends React.Component {
   componentWillUnmount() {
     clearInterval(this.timer);
     clearTimeout(this.toastT);
+    clearTimeout(this.priFlashT);
     document.removeEventListener('keydown', this._docKey);
   }
   componentDidUpdate(e, t) {

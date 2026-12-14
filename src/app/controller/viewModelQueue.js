@@ -44,6 +44,10 @@ export const queueViewModelMethods = {
           focused: index === s,
           pri: t['pri_' + c.pri],
           priCls: 'p' + c.pri,
+          priTip: fill(t.priLinkTip, t['pri_' + c.pri]),
+          priGo: i(function () {
+            self.showPriorityGuide(c.pri);
+          }),
           type: t['ft_' + c.type],
           id: c.id,
           name: c.name,
@@ -120,6 +124,7 @@ export const queueViewModelMethods = {
       more: t.more,
       view: state.queueView,
       hideComments: state.noFlags,
+      priFlash: state.priFlash,
       selectedCount: state.selectedIds.length,
       selectionError: state.queueSelectionError,
       selectionRequired: t.selectionRequired,
