@@ -228,15 +228,15 @@ export function renderQueue(app, { t, q, tb }) {
             </div>
           </div>
           <ul>
-            <li className={q.priFlash === 'High' ? 'on' : ''}>
+            <li className={q.priFlash === 'High' ? 'on pHigh' : ''}>
               <span className="pri pHigh">{t.pri_High}</span>
               <p>{t.priHighWhy}</p>
             </li>
-            <li className={q.priFlash === 'Med' ? 'on' : ''}>
+            <li className={q.priFlash === 'Med' ? 'on pMed' : ''}>
               <span className="pri pMed">{t.pri_Med}</span>
               <p>{t.priMedWhy}</p>
             </li>
-            <li className={q.priFlash === 'Low' ? 'on' : ''}>
+            <li className={q.priFlash === 'Low' ? 'on pLow' : ''}>
               <span className="pri pLow">{t.pri_Low}</span>
               <p>{t.priLowWhy}</p>
             </li>

@@ -12,9 +12,19 @@ export const queueMethods = {
   // and highlight it, with the matching row, for a moment.
   showPriorityGuide(pri) {
     var self = this;
-    this.setState({
-      priFlash: pri,
-    });
+    // Clear first, then set on the next frame, so a second click restarts the highlight.
+    this.setState(
+      {
+        priFlash: null,
+      },
+      function () {
+        requestAnimationFrame(function () {
+          self.setState({
+            priFlash: pri,
+          });
+        });
+      },
+    );
     var guide = document.getElementById('priority-guide');
     if (guide) {
       guide.scrollIntoView({
@@ -27,7 +37,7 @@ export const queueMethods = {
       self.setState({
         priFlash: null,
       });
-    }, 2200);
+    }, 3200);
   },
   canLink(flag, state) {
     return flag.cells[0] === QUESTION.cell && !state.answered;
