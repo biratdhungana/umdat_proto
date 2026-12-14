@@ -284,6 +284,7 @@ export const viewModelMethods = {
       reviewNoChangeLabel: t.reviewedNoChange,
       hasCta: !!s,
       ctaLabel: s || '',
+      ctaTip: s === t.cta_edit ? t.cta_editTip : undefined,
       cta: a(this.primary),
       isQueue: state.step === 'queue',
       hideComments: state.noFlags,

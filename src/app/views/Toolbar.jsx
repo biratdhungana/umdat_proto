@@ -105,7 +105,7 @@ export function renderToolbar(app, { t, vm, ov, tb }) {
           <Kbd>A</Kbd>
         </button>
         {tb.hasCta && (
-          <button className="cta" onClick={tb.cta}>
+          <button className="cta" onClick={tb.cta} title={tb.ctaTip}>
             <span>{tb.ctaLabel}</span>
             <Kbd inv>↵</Kbd>
           </button>
