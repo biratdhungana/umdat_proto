@@ -283,6 +283,8 @@ export const viewModelMethods = {
       reviewNoChange: a(this.startNoChangeReview),
       reviewNoChangeLabel: t.reviewedNoChange,
       hasCta: !!s,
+      // Find, Edit and Impact show the main button at the end of the page, not in the toolbar.
+      ctaAtEnd: state.step === 'find' || state.step === 'edit' || state.step === 'impact',
       ctaLabel: s || '',
       cta: a(this.primary),
       isQueue: state.step === 'queue',

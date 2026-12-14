@@ -1,6 +1,7 @@
 /**
  * Toolbar under the step bar: Back, Cancel, Exit/Start over, Link, Filter, Jump, Audit trail and
- * the main action button.
+ * the main action button. On Find, Edit and Impact the main button sits at the end of the page
+ * instead (renderStepActions), like Create queue on Select files.
  */
 import { Kbd } from '../../components/Kbd.jsx';
 
@@ -104,13 +105,26 @@ export function renderToolbar(app, { t, vm, ov, tb }) {
           <span className="lbl">{t.auditTrail}</span>
           <Kbd>A</Kbd>
         </button>
-        {tb.hasCta && (
+        {tb.hasCta && !tb.ctaAtEnd && (
           <button className="cta" onClick={tb.cta}>
             <span>{tb.ctaLabel}</span>
             <Kbd inv>↵</Kbd>
           </button>
         )}
       </div>
+    </div>
+  );
+}
+
+// The main action button at the end of the Find, Edit and Impact pages, under a divider line.
+export function renderStepActions(tb) {
+  if (!tb.hasCta) return null;
+  return (
+    <div className="step-actions span2">
+      <button className="cta" onClick={tb.cta}>
+        <span>{tb.ctaLabel}</span>
+        <Kbd inv>↵</Kbd>
+      </button>
     </div>
   );
 }
