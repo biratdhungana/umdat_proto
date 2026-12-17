@@ -1,6 +1,6 @@
 /**
- * AppController methods: the queue (items, status, selection, opening and hiding rows) and
- * linking an edit to the unit head's question.
+ * AppController methods: queue items, status and selection; opening and hiding rows; the
+ * priority guide; and linking an edit to the unit head's question.
  */
 import { CELLS } from '../../data/cells.js';
 import { FLAGS, FLAG_BY_ID } from '../../data/flags.js';
@@ -8,6 +8,37 @@ import { QUESTION } from '../../data/question.js';
 import { cellWeight, valueDelta } from '../../utils/cells.js';
 
 export const queueMethods = {
+  // A priority label in the queue was clicked: bring "Why records are prioritized" into view
+  // and highlight it, with the matching row, for a moment.
+  showPriorityGuide(pri) {
+    var self = this;
+    // Clear first, then set on the next frame, so a second click restarts the highlight.
+    this.setState(
+      {
+        priFlash: null,
+      },
+      function () {
+        requestAnimationFrame(function () {
+          self.setState({
+            priFlash: pri,
+          });
+        });
+      },
+    );
+    var guide = document.getElementById('priority-guide');
+    if (guide) {
+      guide.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+      });
+    }
+    clearTimeout(this.priFlashT);
+    this.priFlashT = setTimeout(function () {
+      self.setState({
+        priFlash: null,
+      });
+    }, 3200);
+  },
   canLink(flag, state) {
     return flag.cells[0] === QUESTION.cell && !state.answered;
   },

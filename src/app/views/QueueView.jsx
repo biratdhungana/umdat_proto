@@ -1,6 +1,6 @@
 /**
- * Queue step: flags and the unit head's question, filters, selection, resolved flag hiding and
- * the side panels.
+ * Queue step: flags and the unit head's question, filters, selection, resolved flag hiding,
+ * priority-guide links and the side panels.
  */
 import { Dot, Kbd } from '../../components/Kbd.jsx';
 import { ScrollArea } from '../../components/ScrollArea.jsx';
@@ -85,7 +85,16 @@ export function renderQueue(app, { t, q, tb }) {
                 >
                   <span className="row-checkbox" aria-hidden="true" />
                   <span>
-                    <span className={'pri ' + row.priCls}>{row.pri}</span>
+                    <button
+                      className={'pri pri-link ' + row.priCls}
+                      onClick={row.priGo}
+                      title={row.priTip}
+                      aria-label={row.priTip}
+                      aria-controls="priority-guide"
+                      tabIndex={-1}
+                    >
+                      {row.pri}
+                    </button>
                   </span>
                   <span className="two">
                     <span className="l1">{row.type}</span>
@@ -230,7 +239,7 @@ export function renderQueue(app, { t, q, tb }) {
       </div>
       <div className="col">
         <section
-          className="card priority-guide"
+          className={'card priority-guide' + (q.priFlash ? ' flash' : '')}
           id="priority-guide"
           aria-labelledby="priority-guide-title"
         >
@@ -241,15 +250,15 @@ export function renderQueue(app, { t, q, tb }) {
             </div>
           </div>
           <ul>
-            <li>
+            <li className={q.priFlash === 'High' ? 'on pHigh' : ''}>
               <span className="pri pHigh">{t.pri_High}</span>
               <p>{t.priHighWhy}</p>
             </li>
-            <li>
+            <li className={q.priFlash === 'Med' ? 'on pMed' : ''}>
               <span className="pri pMed">{t.pri_Med}</span>
               <p>{t.priMedWhy}</p>
             </li>
-            <li>
+            <li className={q.priFlash === 'Low' ? 'on pLow' : ''}>
               <span className="pri pLow">{t.pri_Low}</span>
               <p>{t.priLowWhy}</p>
             </li>
