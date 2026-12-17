@@ -4849,6 +4849,16 @@ button.qq:hover {
   font-size: calc(11.5px * var(--ts, 1));
   color: var(--mute);
 }
+.queue-hide {
+  align-self: flex-start;
+  color: var(--accTx);
+  font-size: calc(11.5px * var(--ts, 1));
+  font-weight: 600;
+  padding: 1px 0;
+}
+.queue-hide:hover {
+  text-decoration: underline;
+}
 .also {
   background: var(--card2);
   border: 1px solid var(--line);

@@ -1,5 +1,6 @@
 /**
- * Queue step: flags and the unit head's question, filters, selection and the side panels.
+ * Queue step: flags and the unit head's question, filters, selection, resolved flag hiding and
+ * the side panels.
  */
 import { Dot, Kbd } from '../../components/Kbd.jsx';
 import { ScrollArea } from '../../components/ScrollArea.jsx';
@@ -109,6 +110,17 @@ export function renderQueue(app, { t, q, tb }) {
                       {row.status}
                     </span>
                     {row.chg && <span className="l2 mono rchg">{row.chg}</span>}
+                    {row.hide && (
+                      <button
+                        className="queue-hide"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          row.hide();
+                        }}
+                      >
+                        {row.hideLabel}
+                      </button>
+                    )}
                   </span>
                 </div>
               ))}

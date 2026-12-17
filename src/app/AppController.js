@@ -57,6 +57,7 @@ export class AppController extends React.Component {
       queueView: 'flags',
       selectedIds: [],
       queueSelectionError: false,
+      hiddenResolved: {},
       batchIds: [],
       batchIdx: 0,
       qIdx: 0,

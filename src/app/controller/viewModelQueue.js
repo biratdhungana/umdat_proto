@@ -72,6 +72,13 @@ export const queueViewModelMethods = {
           toggleKids: i(function () {
             self.toggleExpand(c.ent);
           }),
+          hideLabel: flagStatus === 'done' ? t.hideResolved : '',
+          hide:
+            flagStatus === 'done'
+              ? i(function () {
+                  self.hideResolvedFlag(c.id);
+                })
+              : null,
         });
       }
     });
