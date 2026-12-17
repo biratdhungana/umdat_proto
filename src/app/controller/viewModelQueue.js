@@ -126,6 +126,19 @@ export const queueViewModelMethods = {
       emptyText: state.noFlags ? t.noFlagsEmpty : t.noMatch,
       more: t.more,
       view: state.queueView,
+      hiddenResolvedCount: Object.keys(state.hiddenResolved).filter(function (id) {
+        return state.hiddenResolved[id] && state.resolved[id];
+      }).length,
+      showHiddenResolved: !!state.showHiddenResolved,
+      showHiddenResolvedLabel: state.showHiddenResolved ? t.hideHiddenResolved : t.showHiddenResolved,
+      toggleHiddenResolved: i(function () {
+        self.set(
+          {
+            showHiddenResolved: !self.state.showHiddenResolved,
+          },
+          'root',
+        );
+      }),
       hideComments: state.noFlags,
       selectedCount: state.selectedIds.length,
       selectionError: state.queueSelectionError,

@@ -78,6 +78,7 @@ export function renderSelectFiles(app, { vm, resume }) {
           noChangeReview: false,
           noChangeCommitted: null,
           hiddenResolved: {},
+          showHiddenResolved: false,
           qIdx: 0,
           filter: 'all',
           expanded: {},
@@ -106,6 +107,7 @@ export function renderSelectFiles(app, { vm, resume }) {
                 noChangeReview: false,
                 noChangeCommitted: null,
                 hiddenResolved: {},
+                showHiddenResolved: false,
                 qIdx: 0,
                 filter: 'all',
               }

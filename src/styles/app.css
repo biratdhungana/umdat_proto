@@ -2479,6 +2479,14 @@ button.qq:hover {
   font-weight: 700;
   display: grid;
 }
+.queue-tabs-row {
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: -4px 0 16px;
+  display: flex;
+}
 .queue-tabs {
   background: var(--card2);
   border-radius: 10px;
@@ -2486,9 +2494,27 @@ button.qq:hover {
   gap: 4px;
   width: max-content;
   max-width: 100%;
-  margin: -4px 0 16px;
+  margin: 0;
   padding: 4px;
   display: flex;
+}
+.app button.show-hidden-resolved {
+  color: var(--acc);
+  font-size: calc(13px * var(--ts, 1));
+  white-space: nowrap;
+  border-radius: 7px;
+  padding: 7px 12px;
+  font-weight: 600;
+}
+.app button.show-hidden-resolved:disabled {
+  color: var(--faint);
+  cursor: not-allowed;
+}
+.app button.show-hidden-resolved:not(:disabled):hover {
+  background: var(--card2);
+}
+.app button.show-hidden-resolved[aria-pressed='true'] {
+  background: var(--card2);
 }
 .app .queue-tabs button {
   color: var(--mute);

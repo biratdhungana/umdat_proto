@@ -44,7 +44,7 @@ export const queueMethods = {
     var self = this;
     var n = FLAGS.filter(function (flag) {
       return (
-        !state.hiddenResolved[flag.id] &&
+        (state.showHiddenResolved || !state.hiddenResolved[flag.id]) &&
         (state.filter === 'all'
           ? true
           : state.filter === 'open'
