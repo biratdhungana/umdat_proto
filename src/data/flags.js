@@ -19,7 +19,7 @@ export var FLAGS = [
     },
     pri: 'High',
     type: 'mismatch',
-    check: 'ratio',
+    check: 'emp',
     ent: 'ENT-40721',
     name: 'Harbourview Homes Ltd.',
     naics: '2361',
@@ -39,8 +39,8 @@ export var FLAGS = [
         fr: 'Employés (PD7)',
       },
       {
-        en: 'Payroll ratio',
-        fr: 'Ratio de rémunération',
+        en: 'BPS − PD7',
+        fr: 'ERE − PD7',
       },
     ],
     hist: [
@@ -49,7 +49,7 @@ export var FLAGS = [
         [
           [1196, 'int'],
           [1198, 'int'],
-          [0.231, 'd3'],
+          [-2, 'sint'],
         ],
       ],
       [
@@ -57,7 +57,7 @@ export var FLAGS = [
         [
           [1251, 'int'],
           [1251, 'int'],
-          [0.229, 'd3'],
+          [0, 'sint'],
         ],
       ],
       [
@@ -65,7 +65,7 @@ export var FLAGS = [
         [
           [1262, 'int'],
           [1262, 'int'],
-          [0.23, 'd3'],
+          [0, 'sint'],
         ],
       ],
       [
@@ -73,13 +73,13 @@ export var FLAGS = [
         [
           [3078, 'int', 1],
           [1268, 'int'],
-          [0.558, 'd3', 1],
+          [1810, 'sint', 1],
         ],
       ],
     ],
     rule: {
-      en: 'The payroll ratio (BPS weekly ÷ PD7 monthly) should sit between 0.18 and 0.28. August is 0.558.',
-      fr: 'Le ratio de rémunération (hebdomadaire ERE ÷ mensuelle PD7) devrait se situer entre 0,18 et 0,28. Août : 0,558.',
+      en: 'BPS and PD7 employee counts should be within 10% of each other. August: 3,078 in BPS vs 1,268 in PD7 (+142.7%).',
+      fr: 'Les effectifs ERE et PD7 devraient être à moins de 10 % l’un de l’autre. Août : 3 078 à l’ERE contre 1 268 au PD7 (+142,7 %).',
     },
     found: {
       en: 'In August, the BPS report for this enterprise also covered 1,810 employees of ENT-40733, which already reports those employees. They are counted twice.',
@@ -748,7 +748,7 @@ export var FLAGS = [
     },
     pri: 'High',
     type: 'mismatch',
-    check: 'ratio',
+    check: 'emp',
     ent: 'ENT-41552',
     name: 'Trillium Framing Co.',
     naics: '2361',
@@ -767,8 +767,8 @@ export var FLAGS = [
         fr: 'Employés (PD7)',
       },
       {
-        en: 'Payroll ratio',
-        fr: 'Ratio de rémunération',
+        en: 'BPS − PD7',
+        fr: 'ERE − PD7',
       },
     ],
     hist: [
@@ -777,7 +777,7 @@ export var FLAGS = [
         [
           [588, 'int'],
           [590, 'int'],
-          [0.226, 'd3'],
+          [-2, 'sint'],
         ],
       ],
       [
@@ -785,7 +785,7 @@ export var FLAGS = [
         [
           [604, 'int'],
           [606, 'int'],
-          [0.224, 'd3'],
+          [-2, 'sint'],
         ],
       ],
       [
@@ -793,7 +793,7 @@ export var FLAGS = [
         [
           [609, 'int'],
           [611, 'int'],
-          [0.225, 'd3'],
+          [-2, 'sint'],
         ],
       ],
       [
@@ -801,13 +801,13 @@ export var FLAGS = [
         [
           [1240, 'int', 1],
           [612, 'int'],
-          [0.456, 'd3', 1],
+          [628, 'sint', 1],
         ],
       ],
     ],
     rule: {
-      en: 'The payroll ratio should sit between 0.18 and 0.28. August is 0.456.',
-      fr: 'Le ratio de rémunération devrait se situer entre 0,18 et 0,28. Août : 0,456.',
+      en: 'BPS and PD7 employee counts should be within 10% of each other. August: 1,240 in BPS vs 612 in PD7 (+102.6%).',
+      fr: 'Les effectifs ERE et PD7 devraient être à moins de 10 % l’un de l’autre. Août : 1 240 à l’ERE contre 612 au PD7 (+102,6 %).',
     },
     found: {
       en: 'The August BPS report covers two pay periods: the respondent added July’s late pay period to August’s.',
@@ -1204,7 +1204,7 @@ export var FLAGS = [
     },
     pri: 'Low',
     type: 'mismatch',
-    check: 'ratio',
+    check: 'emp',
     ent: 'ENT-48120',
     name: 'Moraine Custom Homes',
     naics: '2361',
@@ -1223,8 +1223,8 @@ export var FLAGS = [
         fr: 'Employés (PD7)',
       },
       {
-        en: 'Payroll ratio',
-        fr: 'Ratio de rémunération',
+        en: 'BPS − PD7',
+        fr: 'ERE − PD7',
       },
     ],
     hist: [
@@ -1233,7 +1233,7 @@ export var FLAGS = [
         [
           [70, 'int'],
           [71, 'int'],
-          [0.229, 'd3'],
+          [-1, 'sint'],
         ],
       ],
       [
@@ -1241,7 +1241,7 @@ export var FLAGS = [
         [
           [73, 'int'],
           [73, 'int'],
-          [0.231, 'd3'],
+          [0, 'sint'],
         ],
       ],
       [
@@ -1249,7 +1249,7 @@ export var FLAGS = [
         [
           [73, 'int'],
           [74, 'int'],
-          [0.23, 'd3'],
+          [-1, 'sint'],
         ],
       ],
       [
@@ -1257,13 +1257,13 @@ export var FLAGS = [
         [
           [118, 'int', 1],
           [74, 'int'],
-          [0.367, 'd3', 1],
+          [44, 'sint', 1],
         ],
       ],
     ],
     rule: {
-      en: 'The payroll ratio should sit between 0.18 and 0.28. August is 0.367.',
-      fr: 'Le ratio de rémunération devrait se situer entre 0,18 et 0,28. Août : 0,367.',
+      en: 'BPS and PD7 employee counts should be within 10% of each other. August: 118 in BPS vs 74 in PD7 (+59.5%).',
+      fr: 'Les effectifs ERE et PD7 devraient être à moins de 10 % l’un de l’autre. Août : 118 à l’ERE contre 74 au PD7 (+59,5 %).',
     },
     found: {
       en: 'The BPS report included seasonal subcontractors for August only.',
@@ -1467,7 +1467,7 @@ export var FLAGS = [
         [
           [297.1, 'd2'],
           [1297.38, 'd2'],
-          [0.229, 'd3'],
+          [0.23, 'd3'],
         ],
       ],
       [
@@ -1491,13 +1491,13 @@ export var FLAGS = [
         [
           [312940, 'd2', 1],
           [1354.72, 'd2'],
-          [231, 'd1', 1],
+          [232.1, 'd1', 1],
         ],
       ],
     ],
     rule: {
-      en: 'The payroll ratio (BPS weekly ÷ PD7 monthly) should sit between 0.18 and 0.28. August is 231.0.',
-      fr: 'Le ratio de rémunération (hebdomadaire ERE ÷ mensuelle PD7) devrait se situer entre 0,18 et 0,28. Août : 231,0.',
+      en: 'The payroll ratio (BPS average weekly ÷ PD7 average monthly earnings) should sit between 0.18 and 0.28. August is 232.1.',
+      fr: 'Le ratio de rémunération (moyenne hebdo ERE ÷ moyenne mensuelle PD7) devrait se situer entre 0,18 et 0,28. Août : 232,1.',
     },
     found: {
       en: 'The ratio is about 1,000 times too high because August payroll was reported in dollars, not thousands. It is the same value as FL-02, so one fix clears both flags.',
@@ -1514,8 +1514,8 @@ export var FLAGS = [
           fr: 'Diviser par 1 000',
         },
         desc: {
-          en: '312.94 K$, a payroll ratio of 0.231, in line with July. Also clears FL-02.',
-          fr: '312,94 k$, soit un ratio de rémunération de 0,231, comme en juillet. Règle aussi FL-02.',
+          en: '312.94 K$, a payroll ratio of 0.232, in line with July. Also clears FL-02.',
+          fr: '312,94 k$, soit un ratio de rémunération de 0,232, comme en juillet. Règle aussi FL-02.',
         },
         note: {
           en: 'Reported in dollars, not thousands; divided by 1,000.',
@@ -1531,8 +1531,8 @@ export var FLAGS = [
           fr: 'Conserver tel que déclaré',
         },
         desc: {
-          en: 'The ratio stays at 231.0 and the capped outlier stays in the August average.',
-          fr: 'Le ratio reste à 231,0 et la valeur aberrante plafonnée reste dans la moyenne d’août.',
+          en: 'The ratio stays at 232.1 and the capped outlier stays in the August average.',
+          fr: 'Le ratio reste à 232,1 et la valeur aberrante plafonnée reste dans la moyenne d’août.',
         },
       },
       {

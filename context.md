@@ -77,7 +77,8 @@ src/app/
     navigation.js              moving between steps, main Continue button, Back, Cancel, reopen, start over
     actions.js                 choosing a fix, reasons, commit (writes the audit entry), link, filters, language, theme, jump
     keyboard.js                all keyboard shortcuts (onKey, then one handler per step or menu)
-    queue.js                   queue items, status, selection, opening rows, linking to the question
+    queue.js                   queue items, status, selection, opening rows, pointing to the priority
+                               guide, linking to the question
     drafts.js                  the analyst's unsaved choices per flag, and validation
     records.js                 complete-record editing (components behind a total, prorating, rule checks)
     viewModel.js               renderVals(), toolbar, footer key hints, help overlay, jump list
@@ -143,7 +144,7 @@ To find where something on screen comes from, search the code for its English te
 1. **Sign in** (`screens/LoginPage.jsx`): the demo credentials are pre-filled (`a.analyst@statcan.gc.ca` / `1234`). Any other values show an error.
 2. **Welcome** (`screens/WelcomePage.jsx`): shows today's date and a button to continue to file selection.
 3. **Select files** (`screens/SelectFilesScreen.jsx`): pick a program and period, then a first file (bronze, silver or gold) and a second file to compare it with. The app checks that the pair can be matched (for example on enterprise ID) and opens the validation queue. Work already in progress can be resumed, exited or deleted here.
-4. **Queue** (`views/QueueView.jsx`): validation flags sorted by priority (High, Medium, Low), plus the unit head's question Q-07. Analysts can filter, select several flags as a batch, view merged data, or see "no flags" views. The flag list fills the window height but always keeps room for about four rows; on narrow windows the side panels move below it.
+4. **Queue** (`views/QueueView.jsx`): validation flags sorted by priority (High, Medium, Low), plus the unit head's question Q-07. Analysts can filter, select several flags as a batch, view merged data, or see "no flags" views. The flag list fills the window height but always keeps room for about four rows; on narrow windows the side panels move below it. Each priority label (High, Medium, Low) is an underlined link: clicking it scrolls the "Why records are prioritized" guide into view and highlights it (a pulsing blue border, and the matching row in its priority colour) for about three seconds.
 5. **Find** (`views/FindRecordView.jsx`, `views/FindCellView.jsx`): the record view shows a unit's record, its history, what explains the variation, and a "Changes to this record" card with the value before the edit and after it (blank until a fix is picked). The cell view starts from an Industry × Geography cell (the Q-07 path) and shows which unit drives the change.
 6. **Edit** (`views/EditView.jsx`): a "You are changing" strip, the suggested fixes, a manual value, the reason code (press R), a note (press N) and, where needed, complete-record editing so that every component behind a total is fixed together.
 7. **Impact** (`views/ImpactView.jsx`): what the change does to the cell and every parent cell.
@@ -178,14 +179,14 @@ These are listed in the in-app help overlay (`vmHelp`) and handled in `src/app/c
 ## 8. Data and scenario
 
 - **Scenario:** Freeze Day 3 of 5 for August preliminary estimates. Dates are calculated from the browser's current date (`calendar` in `src/utils/dates.js`), so the demo always looks current. Cut-in and release times are defined in the same file.
-- **Flags** (`src/data/flags.js`): FL-01 to FL-13, each with a priority, a type (BPS vs PD7 mismatch, dollars vs thousands, missing movement, imputed value, filing-frequency change, hours outlier), suggested fixes (`opts`) and a micro record (`src/data/records.js`). After the list is defined, code in the same file adds the manual-entry option, attaches records, sorts by priority and builds lookups.
+- **Flags** (`src/data/flags.js`): FL-01 to FL-13, each with a priority, a type (BPS vs PD7 mismatch, dollars vs thousands, missing movement, imputed value, filing-frequency change, hours outlier), suggested fixes (`opts`) and a micro record (`src/data/records.js`). Each flag names the check that raised it (`check`, shown as "Raised … by the …"): FL-01, FL-07 and FL-11 come from the BPS–PD7 employee count check (counts more than 10% apart), and FL-13 from the payroll ratio check. After the list is defined, code in the same file adds the manual-entry option, attaches records, sorts by priority and builds lookups.
 - **Q-07** (`src/data/question.js`): a question from Diane Tremblay, the fictional unit head, about a 3.1% employment jump in NAICS 2361 · Ontario. `src/data/cellUnits.js` lists the units in that cell.
 - **Cells** (`src/data/cells.js`): published estimates keyed like `EMP|2361|ON` (variable | NAICS | province).
 - **Reason codes** (`src/data/reference.js`): DUPL, UNIT, IMPUT, CONF, PAYFQ, ACCEPT, OTHER.
 - **Programs and files** (`src/data/programs.js`): BPS (the team edits it) and PD7 and LFS (view only), three reference periods, and bronze (as received), silver (in progress) and gold (validated) files.
 - **Audit trail** (`src/data/audit.js`): entries that exist when the demo starts. New commits are added in the app's state.
 
-Terms used in the code: `cur` is the current value, `opts` the fix options, `rec` a micro record (`h`, `s`, `o` = hourly, salaried and other employees; `pay` = payroll; `hrs` = hours), `ly` last year, `v` the variable (`EMP`, `AWE`, `HRS`), `pri` the priority, `act` the item currently open.
+Terms used in the code: `cur` is the current value, `opts` the fix options, `rec` a micro record (`h`, `s`, `o` = hourly, salaried and other employees; `pay` = payroll; `hrs` = hours), `ly` last year, `pawe` PD7 average monthly earnings, `v` the variable (`EMP`, `AWE`, `HRS`), `pri` the priority, `act` the item currently open.
 
 ## 9. Product decisions to respect
 
@@ -279,5 +280,6 @@ Only Birat can merge to `main`. Conflicting requests go to Birat to decide.
 - **Flag:** a record that a validation rule says needs review.
 - **Imputation:** a value the system filled in or replaced automatically.
 - **PvR:** preliminary versus revised estimates.
+- **Payroll ratio:** BPS average weekly earnings ÷ PD7 average monthly earnings (PD7 monthly payroll × 1,000 ÷ PD7 employees). It normally sits near 0.23; the edit rule expects 0.18 to 0.28. Calculated in `derivedValues()` in `src/utils/recordMath.js`.
 - **CARS:** Statistics Canada's access-control system.
 - **Protected B:** a Government of Canada security level for sensitive information.
