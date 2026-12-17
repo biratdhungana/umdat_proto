@@ -37,8 +37,7 @@ export var SELECT_STRINGS = {
     noKeep: 'No, keep files',
     selectDataset: 'Select %1 for deletion',
     switchTitle: 'Switch datasets?',
-    switchPrompt:
-      'All changes made to the current dataset will be lost. This prototype has no database, so changes are not saved.',
+    switchPrompt: 'All changes made to the current dataset will be lost.',
     newQueueTarget: 'New queue',
     yesSwitch: 'Continue',
     noResume: 'No, keep current activity',
@@ -112,8 +111,7 @@ export var SELECT_STRINGS = {
     noKeep: 'Non, conserver',
     selectDataset: 'Sélectionner %1 pour suppression',
     switchTitle: 'Changer de jeu de données?',
-    switchPrompt:
-      'Toutes les modifications apportées au jeu de données actuel seront perdues. Ce prototype n’est pas relié à une base de données; les modifications ne sont donc pas enregistrées.',
+    switchPrompt: 'Toutes les modifications apportées au jeu de données actuel seront perdues.',
     newQueueTarget: 'Nouvelle file',
     yesSwitch: 'Continuer',
     noResume: 'Non, conserver l’activité',
