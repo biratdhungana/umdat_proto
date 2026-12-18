@@ -105,7 +105,7 @@ export function SelectFilesScreen({
   let [sortMenuOpen, setSortMenuOpen] = React.useState(false);
   let [checked, setChecked] = React.useState([]);
   let [confirmDelete, setConfirmDelete] = React.useState(false);
-  let [switchTarget, setSwitchTarget] = React.useState(null);
+  let [resumeTarget, setResumeTarget] = React.useState(null);
   let sortMenuRef = React.useRef(null);
   let firstFile = EDIT_FILES.find((editFile) => editFile.id === state.selectFirst);
   let secondFile = ALL_FILES.find((allFile) => allFile.id === state.selectSecond);
@@ -264,18 +264,18 @@ export function SelectFilesScreen({
     return () => document.removeEventListener('mousedown', e);
   }, [sortMenuOpen]);
   React.useEffect(() => {
-    if (!confirmDelete && !switchTarget) {
+    if (!confirmDelete && !resumeTarget) {
       return;
     }
     let e = (event) => {
       if (event.key === 'Escape') {
         setConfirmDelete(false);
-        setSwitchTarget(null);
+        setResumeTarget(null);
       }
     };
     document.addEventListener('keydown', e);
     return () => document.removeEventListener('keydown', e);
-  }, [confirmDelete, switchTarget]);
+  }, [confirmDelete, resumeTarget]);
   let toggleChecked = (e) => {
     setChecked((t) => (t.includes(e) ? t.filter((item) => item !== e) : t.concat(e)));
   };
@@ -286,16 +286,9 @@ export function SelectFilesScreen({
   };
   let requestResume = (e) => {
     if (resumeStage) {
-      setSwitchTarget(e);
+      setResumeTarget(e);
     } else {
       onResume(e);
-    }
-  };
-  let requestCreateQueue = () => {
-    if (resumeStage) {
-      setSwitchTarget({ newQueue: true });
-    } else {
-      onOpen();
     }
   };
   return (
@@ -447,7 +440,7 @@ export function SelectFilesScreen({
             <button
               className={'cta' + (state.compat === 'match' ? '' : ' dis')}
               disabled={state.compat !== 'match'}
-              onClick={requestCreateQueue}
+              onClick={onOpen}
             >
               <span>{t2.continue}</span>
               <Kbd inv>↵</Kbd>
@@ -662,45 +655,39 @@ export function SelectFilesScreen({
           </div>
         </>
       )}
-      {switchTarget && (
+      {resumeTarget && (
         <>
-          <div className="delete-scrim" onClick={() => setSwitchTarget(null)} />
+          <div className="delete-scrim" onClick={() => setResumeTarget(null)} />
           <div
             className="delete-dialog switch-dialog"
             role="alertdialog"
             aria-modal="true"
-            aria-labelledby="switch-title"
-            aria-describedby="switch-description"
+            aria-labelledby="exit-queue-title"
+            aria-describedby="exit-queue-description"
           >
             <span className="delete-dialog-icon switch-icon" aria-hidden="true">
               ↪
             </span>
             <div>
-              <h2 id="switch-title">{t2.switchTitle}</h2>
-              <p id="switch-description">{t2.switchPrompt}</p>
-              <span className="switch-target">
-                {switchTarget.newQueue ? t2.newQueueTarget : switchTarget[lang]}
-              </span>
+              <h2 id="exit-queue-title">{t2.exitQueueTitle}</h2>
+              <p id="exit-queue-description">{t2.exitQueuePrompt}</p>
+              <span className="switch-target">{resumeTarget[lang]}</span>
             </div>
             <div className="delete-actions">
-              <button className="tp" onClick={() => setSwitchTarget(null)}>
+              <button className="tp" onClick={() => setResumeTarget(null)}>
                 {t2.noResume}
               </button>
               <button
                 className="switch-confirm"
                 onClick={() => {
-                  let e = switchTarget;
-                  setSwitchTarget(null);
+                  let e = resumeTarget;
+                  setResumeTarget(null);
                   if (e) {
-                    if (e.newQueue) {
-                      onOpen();
-                    } else {
-                      onResume(e, true);
-                    }
+                    onResume(e, true);
                   }
                 }}
               >
-                {t2.yesSwitch}
+                {t2.yesExit}
               </button>
             </div>
           </div>
