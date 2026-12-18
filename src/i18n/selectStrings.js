@@ -36,10 +36,11 @@ export var SELECT_STRINGS = {
     yesDelete: 'Yes, delete',
     noKeep: 'No, keep files',
     selectDataset: 'Select %1 for deletion',
-    exitQueueTitle: 'Exit the current queue?',
-    exitQueuePrompt:
-      'Would you like to exit the current queue? Your current activity and its draft changes will be cancelled.',
-    yesExit: 'Yes, exit and continue',
+    switchTitle: 'Switch datasets?',
+    switchPrompt:
+      "You're about to switch datasets. Please confirm if you'd like to continue - any changes you've made will be saved.",
+    newQueueTarget: 'New queue',
+    yesSwitch: 'Yes, switch datasets',
     noResume: 'No, keep current activity',
     created: 'Created',
     lastOpened: 'Last opened',
@@ -110,10 +111,11 @@ export var SELECT_STRINGS = {
     yesDelete: 'Oui, supprimer',
     noKeep: 'Non, conserver',
     selectDataset: 'Sélectionner %1 pour suppression',
-    exitQueueTitle: 'Quitter la file actuelle?',
-    exitQueuePrompt:
-      'Voulez-vous quitter la file actuelle? Votre activité en cours et ses brouillons seront annulés.',
-    yesExit: 'Oui, quitter et continuer',
+    switchTitle: 'Changer de jeu de données?',
+    switchPrompt:
+      'Vous êtes sur le point de changer de jeu de données. Veuillez confirmer si vous souhaitez continuer : toutes les modifications que vous avez apportées seront enregistrées.',
+    newQueueTarget: 'Nouvelle file',
+    yesSwitch: 'Oui, changer de jeu de données',
     noResume: 'Non, conserver l’activité',
     created: 'Créé',
     lastOpened: 'Dernière ouverture',

@@ -1,6 +1,6 @@
 /**
- * AppController methods: the queue (items, status, selection, opening rows), pointing to the
- * priority guide, and linking an edit to the unit head's question.
+ * AppController methods: queue items, status and selection; opening and hiding rows; the
+ * priority guide; and linking an edit to the unit head's question.
  */
 import { CELLS } from '../../data/cells.js';
 import { FLAGS, FLAG_BY_ID } from '../../data/flags.js';
@@ -74,13 +74,16 @@ export const queueMethods = {
   queueItems(state) {
     var self = this;
     var n = FLAGS.filter(function (flag) {
-      return state.filter === 'all'
-        ? true
-        : state.filter === 'open'
-          ? self.flagStatus(flag, state) !== 'done'
-          : state.filter === 'done'
-            ? self.flagStatus(flag, state) === 'done'
-            : flag.pri === state.filter;
+      return (
+        (state.showHiddenResolved || !state.hiddenResolved[flag.id]) &&
+        (state.filter === 'all'
+          ? true
+          : state.filter === 'open'
+            ? self.flagStatus(flag, state) !== 'done'
+            : state.filter === 'done'
+              ? self.flagStatus(flag, state) === 'done'
+              : flag.pri === state.filter)
+      );
     });
     var r = {};
     var i = [];
@@ -193,6 +196,34 @@ export const queueMethods = {
     this.set(
       {
         expanded: t,
+      },
+      'root',
+    );
+  },
+  hideResolvedFlag(id) {
+    var state = this.state;
+    if (!state.resolved[id]) {
+      return;
+    }
+    var oldItems = this.queueItems(state);
+    var focusedId = oldItems[Math.min(state.qIdx, oldItems.length - 1)]?.id;
+    var hiddenResolved = Object.assign({}, state.hiddenResolved, {
+      [id]: true,
+    });
+    var nextState = Object.assign({}, state, {
+      hiddenResolved,
+    });
+    var items = this.queueItems(nextState);
+    var focusedIndex = items.findIndex(function (item) {
+      return item.id === focusedId;
+    });
+    this.set(
+      {
+        hiddenResolved,
+        selectedIds: state.selectedIds.filter(function (selectedId) {
+          return selectedId !== id;
+        }),
+        qIdx: focusedIndex >= 0 ? focusedIndex : Math.min(state.qIdx, items.length - 1),
       },
       'root',
     );

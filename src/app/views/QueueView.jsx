@@ -1,6 +1,6 @@
 /**
- * Queue step: flags and the unit head's question, filters, selection and the side panels.
- * Each priority label is a link to the "Why records are prioritized" guide.
+ * Queue step: flags and the unit head's question, filters, selection, resolved flag hiding,
+ * priority-guide links and the side panels.
  */
 import { Dot, Kbd } from '../../components/Kbd.jsx';
 import { ScrollArea } from '../../components/ScrollArea.jsx';
@@ -9,24 +9,35 @@ export function renderQueue(app, { t, q, tb }) {
   return (
     <section className="grid qgrid" aria-label={t.st_queue}>
       <div className="card flags">
-        <div className="queue-tabs" role="tablist" aria-label={t.st_queue}>
+        <div className="queue-tabs-row">
+          <div className="queue-tabs" role="tablist" aria-label={t.st_queue}>
+            <button
+              role="tab"
+              aria-selected={q.view === 'flags'}
+              className={q.view === 'flags' ? 'on' : ''}
+              onClick={q.showFlags}
+            >
+              <span className="queue-tab-icon flag-icon" aria-hidden="true" />
+              <span>{t.flaggedTab}</span>
+            </button>
+            <button
+              role="tab"
+              aria-selected={q.view === 'merged'}
+              className={q.view === 'merged' ? 'on' : ''}
+              onClick={q.showMerged}
+            >
+              <span className="queue-tab-icon table-icon" aria-hidden="true" />
+              <span>{t.mergedTab}</span>
+            </button>
+          </div>
           <button
-            role="tab"
-            aria-selected={q.view === 'flags'}
-            className={q.view === 'flags' ? 'on' : ''}
-            onClick={q.showFlags}
+            className="show-hidden-resolved"
+            disabled={!q.hiddenResolvedCount}
+            aria-pressed={q.showHiddenResolved}
+            onClick={q.toggleHiddenResolved}
           >
-            <span className="queue-tab-icon flag-icon" aria-hidden="true" />
-            <span>{t.flaggedTab}</span>
-          </button>
-          <button
-            role="tab"
-            aria-selected={q.view === 'merged'}
-            className={q.view === 'merged' ? 'on' : ''}
-            onClick={q.showMerged}
-          >
-            <span className="queue-tab-icon table-icon" aria-hidden="true" />
-            <span>{t.mergedTab}</span>
+            {q.showHiddenResolvedLabel}
+            {q.hiddenResolvedCount > 0 && ` (${q.hiddenResolvedCount})`}
           </button>
         </div>
         {q.selectionError && (
@@ -119,6 +130,17 @@ export function renderQueue(app, { t, q, tb }) {
                       {row.status}
                     </span>
                     {row.chg && <span className="l2 mono rchg">{row.chg}</span>}
+                    {row.hide && (
+                      <button
+                        className="queue-hide"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          row.hide();
+                        }}
+                      >
+                        {row.hideLabel}
+                      </button>
+                    )}
                   </span>
                 </div>
               ))}

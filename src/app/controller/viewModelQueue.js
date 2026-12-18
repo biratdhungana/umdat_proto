@@ -76,6 +76,13 @@ export const queueViewModelMethods = {
           toggleKids: i(function () {
             self.toggleExpand(c.ent);
           }),
+          hideLabel: flagStatus === 'done' ? t.hideResolved : '',
+          hide:
+            flagStatus === 'done'
+              ? i(function () {
+                  self.hideResolvedFlag(c.id);
+                })
+              : null,
         });
       }
     });
@@ -123,6 +130,19 @@ export const queueViewModelMethods = {
       emptyText: state.noFlags ? t.noFlagsEmpty : t.noMatch,
       more: t.more,
       view: state.queueView,
+      hiddenResolvedCount: Object.keys(state.hiddenResolved).filter(function (id) {
+        return state.hiddenResolved[id] && state.resolved[id];
+      }).length,
+      showHiddenResolved: !!state.showHiddenResolved,
+      showHiddenResolvedLabel: state.showHiddenResolved ? t.hideHiddenResolved : t.showHiddenResolved,
+      toggleHiddenResolved: i(function () {
+        self.set(
+          {
+            showHiddenResolved: !self.state.showHiddenResolved,
+          },
+          'root',
+        );
+      }),
       hideComments: state.noFlags,
       priFlash: state.priFlash,
       selectedCount: state.selectedIds.length,
