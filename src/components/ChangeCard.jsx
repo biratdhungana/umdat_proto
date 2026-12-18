@@ -1,5 +1,6 @@
 /**
- * Card summarising the change being made (reported value → new value).
+ * Card summarising the change to a record: the value before the edit → the value after it.
+ * "After" stays blank until a fix is picked.
  */
 
 export function ChangeCard({ chg }) {
@@ -12,16 +13,19 @@ export function ChangeCard({ chg }) {
       <div className="chg-vals">
         <div className="chg-v">
           <span className="chg-k">{chg.repL}</span>
-          <span className={'chg-n' + (chg.repNone ? ' none' : '')}>{chg.rep}</span>
-          <span className="chg-f">{chg.field}</span>
+          <span className="chg-n">{chg.rep}</span>
+          <span className="chg-f">{chg.repSub || chg.field}</span>
         </div>
         <span className="chg-arrow" aria-hidden="true">
           →
         </span>
         <div className="chg-v">
           <span className="chg-k">{chg.estL}</span>
-          <span className="chg-n">{chg.est}</span>
-          {chg.diff ? (
+          {/* A non-breaking space keeps the row height while "After" is blank. */}
+          <span className="chg-n">{chg.estNone ? ' ' : chg.est}</span>
+          {chg.estNone ? (
+            <span className="chg-f">{chg.estHint}</span>
+          ) : chg.diff ? (
             <span className="chg-f">{chg.diff}</span>
           ) : (
             <span className="chg-f">{chg.field}</span>

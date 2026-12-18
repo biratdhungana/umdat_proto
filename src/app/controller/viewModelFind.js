@@ -172,7 +172,10 @@ export const findViewModelMethods = {
     var self = this;
     var a = state.resolved[flag.id];
     var now = this.now();
-    var s = a ? a.val : flag.cur;
+    var draft = this.draft(flag, state);
+    var picked = draft.opt !== null && draft.opt !== undefined;
+    // "After" is empty until a fix is picked (or committed), so it never repeats "Before".
+    var s = a ? a.val : picked ? this.optVal(flag, draft) : NaN;
     var rep = flag.rep;
     var l = state.audit
       .filter(function (item) {
@@ -184,7 +187,7 @@ export const findViewModelMethods = {
       .map(function (item) {
         return self.audRow(item, t, n, now);
       });
-    var u = isNum(rep) ? s - rep : NaN;
+    var u = isNum(s) ? s - flag.cur : NaN;
     var d = '';
     if (isNum(u) && Math.abs(u) >= 0.005) {
       d =
@@ -195,11 +198,18 @@ export const findViewModelMethods = {
     return {
       title: t.chgTitle,
       sub: t.chgSub,
-      repL: t.chgRep,
-      rep: isNum(rep) ? fmtFlagValue(flag, rep, n) : t.chgNoRep,
-      repNone: !isNum(rep),
-      estL: t.chgEst,
-      est: fmtFlagValue(flag, s, n),
+      repL: t.chgBefore,
+      rep: fmtFlagValue(flag, flag.cur, n),
+      // Keep what the respondent reported when it is not the value in the estimate.
+      repSub: !isNum(rep)
+        ? t.chgNoRep
+        : Math.abs(rep - flag.cur) >= 0.005
+          ? fill(t.chgRepV, fmtFlagValue(flag, rep, n))
+          : '',
+      estL: t.chgAfter,
+      est: isNum(s) ? fmtFlagValue(flag, s, n) : '',
+      estNone: !isNum(s),
+      estHint: t.chgPick,
       diffL: t.chgDiff,
       diff: d ? fill(t.chgDiffV, d) : '',
       field: t['fld_' + recordFieldOf(flag)],
@@ -272,7 +282,7 @@ export const findViewModelMethods = {
       });
     }
     function D(e, t, n, r) {
-      return r === 'awe' || r === 'hpe' || r === 'ratio'
+      return r === 'awe' || r === 'hpe' || r === 'ratio' || r === 'pawe'
         ? t[r]
         : r === 'pemp'
           ? n
@@ -373,7 +383,7 @@ export const findViewModelMethods = {
       {
         id: 'ref',
         label: t.recRef + (pd7 ? '' : ' · ' + t.pd7None),
-        rows: ['pemp', 'ppay'].map(function (item) {
+        rows: ['pemp', 'ppay', 'pawe'].map(function (item) {
           return O(item, 'ref');
         }),
       },
