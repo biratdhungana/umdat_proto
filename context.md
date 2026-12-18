@@ -143,7 +143,7 @@ To find where something on screen comes from, search the code for its English te
 
 1. **Sign in** (`screens/LoginPage.jsx`): the demo credentials are pre-filled (`a.analyst@statcan.gc.ca` / `1234`). Any other values show an error.
 2. **Welcome** (`screens/WelcomePage.jsx`): shows today's date and a button to continue to file selection.
-3. **Select files** (`screens/SelectFilesScreen.jsx`): pick a program and period, then a first file (bronze, silver or gold) and a second file to compare it with. The app checks that the pair can be matched (for example on enterprise ID) and opens the validation queue. Work already in progress can be resumed, exited or deleted here.
+3. **Select files** (`screens/SelectFilesScreen.jsx`): pick a program and period, then a first file (bronze, silver or gold) and a second file to compare it with. The app checks that the pair can be matched (for example on enterprise ID) and opens the validation queue. Work already in progress can be resumed, exited or deleted here. When leaving an in-progress activity to resume another dataset or create a new queue, a confirmation says that changes will be saved.
 4. **Queue** (`views/QueueView.jsx`): validation flags sorted by priority (High, Medium, Low), plus the unit head's question Q-07. Analysts can filter, select several flags as a batch, hide resolved flags from the flagged list for the current session, show hidden resolved flags again, view merged data, or see "no flags" views. The Hide action appears only on resolved flags. The Show hidden resolved flags control is enabled after at least one resolved flag is hidden. Each priority label (High, Medium, Low) is an underlined link: clicking it scrolls the "Why records are prioritized" guide into view and highlights it with a pulsing blue border and the matching row in its priority colour for about three seconds. The flag list fills the window height but always keeps room for about four rows; on narrow windows the side panels move below it.
 5. **Find** (`views/FindRecordView.jsx`, `views/FindCellView.jsx`): the record view shows a unit's record, its history, what explains the variation, and a "Changes to this record" card with the value before the edit and after it (blank until a fix is picked). The cell view starts from an Industry × Geography cell (the Q-07 path) and shows which unit drives the change.
 6. **Edit** (`views/EditView.jsx`): a "You are changing" strip, the suggested fixes, a manual value, the reason code (press R), a note (press N) and, where needed, complete-record editing so that every component behind a total is fixed together.
@@ -223,10 +223,11 @@ Run this after every change, locally (`npm run dev`) or on the pull request's pr
 1. Sign in, then continue to Select files.
 2. Pick a first file and a second file, wait for the match message, and click Create queue.
 3. Open FL-01 and go through Find, Edit, Impact and Resolve with Enter, then commit. You should see "FL-01 resolved"; press Enter to go back to the queue, where FL-01 is resolved. Confirm Show hidden resolved flags is disabled, hide FL-01, then use the enabled control to show it again. Check that open flags do not show a Hide action.
-4. Press A: the new audit entry is at the top.
-5. Press Shift L (French) and Shift D (dark) and check the screen you changed in both.
-6. Zoom the browser to 150% (Ctrl + or ⌘ +), or make the window narrow and short, and check the screen you changed still fits without scrolling sideways. Reset the zoom afterwards.
-7. Check the browser console for errors.
+4. Return to Select files while the queue is in progress. Try resuming another in-progress dataset and confirm the switch warning appears; cancel it. Select a matching pair and click Create queue; confirm the same warning appears. Continue and confirm the in-memory changes remain available in the current session.
+5. Press A: the new audit entry is at the top.
+6. Press Shift L (French) and Shift D (dark) and check the screen you changed in both.
+7. Zoom the browser to 150% (Ctrl + or ⌘ +), or make the window narrow and short, and check the screen you changed still fits without scrolling sideways. Reset the zoom afterwards.
+8. Check the browser console for errors.
 
 ## 12. Keeping the documentation accurate
 
