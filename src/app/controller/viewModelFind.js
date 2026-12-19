@@ -156,16 +156,19 @@ export const findViewModelMethods = {
         }
       }
     }
+    var profile = this.state.profiles.find((item) => item.id === (draft.actorId || 'analyst-01'));
+    var mine = draft.who === 'me' && (!draft.actorId || draft.actorId === this.state.profileId);
     return {
       id: draft.id,
       when: fmtWhen(draft.t, now, lang),
-      who: t['who_' + draft.who],
+      who: draft.who === 'me' && profile
+        ? profile.name[lang] + (mine ? t.profileYou : '') : t['who_' + draft.who],
       rec: lgDataset,
       chg: s,
       why: c,
       note: l,
-      mine: draft.who === 'me',
-      cls: draft.who === 'me' ? 'mine' : '',
+      mine,
+      cls: mine ? 'mine' : '',
     };
   },
   vmChanges(state, t, n, flag) {

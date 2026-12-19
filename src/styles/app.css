@@ -2203,6 +2203,40 @@ button.qq:hover {
 .umn {
   overflow: visible;
 }
+.demo-profile {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+}
+.demo-profile label {
+  display: grid;
+  gap: 4px;
+}
+.demo-profile input,
+.demo-profile select {
+  min-width: 0;
+  padding: 6px;
+  color: var(--tx);
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.shared-warning {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 80;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--card);
+  color: var(--tx);
+  border: 2px solid var(--danger);
+  box-shadow: var(--pop);
+}
 .ava {
   cursor: pointer;
   border-radius: 50%;

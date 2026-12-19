@@ -18,6 +18,7 @@ import { queueViewModelMethods } from './controller/viewModelQueue.js';
 import { stepViewModelMethods } from './controller/viewModelSteps.js';
 import { AUDIT_SEED } from '../data/audit.js';
 import { STRINGS } from '../i18n/strings.js';
+import { sharedState, sharedWorkspaceMethods } from './controller/sharedWorkspace.js';
 
 export class AppController extends React.Component {
   constructor(e) {
@@ -41,6 +42,9 @@ export class AppController extends React.Component {
     return {
       lang,
       dark: t,
+      profiles: [],
+      profileId: 'analyst-01',
+      sharedStatus: 'local',
       entry: n === undefined ? 'login' : n,
       step: 'select',
       resumeStep: null,
@@ -89,12 +93,18 @@ export class AppController extends React.Component {
   }
   componentDidMount() {
     var self = this;
+    this.loadSharedWorkspace();
     this.focusRoot();
     this.timer = setInterval(function () {
       self.setState({
         tick: Date.now(),
       });
+      self.refreshSharedWorkspace();
     }, 15000);
+    this._sharedFocus = () => this.refreshSharedWorkspace();
+    this._sharedPageHide = () => this.saveSharedWorkspace();
+    window.addEventListener('focus', this._sharedFocus);
+    window.addEventListener('pagehide', this._sharedPageHide);
     this._docKey = function (t) {
       var activeElement = document.activeElement;
       if (!(
@@ -116,6 +126,9 @@ export class AppController extends React.Component {
     document.addEventListener('keydown', this._docKey);
   }
   componentWillUnmount() {
+    clearTimeout(this.sharedTimer);
+    window.removeEventListener('focus', this._sharedFocus);
+    window.removeEventListener('pagehide', this._sharedPageHide);
     clearInterval(this.timer);
     clearTimeout(this.toastT);
     clearTimeout(this.priFlashT);
@@ -123,6 +136,9 @@ export class AppController extends React.Component {
   }
   componentDidUpdate(e, t) {
     var state = this.state;
+    if (this.sharedReady && !this.sharedApplying && Object.keys(sharedState(state)).some((key) => t[key] !== state[key])) {
+      this.scheduleSharedSave();
+    }
     if (
       (t &&
         (t.step !== state.step ||
@@ -239,4 +255,5 @@ Object.assign(
   queueViewModelMethods,
   findViewModelMethods,
   stepViewModelMethods,
+  sharedWorkspaceMethods,
 );

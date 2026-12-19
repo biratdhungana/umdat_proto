@@ -150,7 +150,7 @@ export const actionMethods = {
             p.push({
               id: E,
               t: now,
-              who: 'me',
+              who: 'me', actorId: state.profileId,
               kind: k ? 'UPDATE' : 'RESOLVE',
               flag: flag3.id,
               ent: flag3.ent,
@@ -177,7 +177,7 @@ export const actionMethods = {
             p.push({
               id: ne,
               t: now,
-              who: 'me',
+              who: 'me', actorId: state.profileId,
               kind: 'ANSWER',
               flag: flag3.id,
             });
@@ -210,7 +210,7 @@ export const actionMethods = {
               p.push({
                 id: a,
                 t: now,
-                who: 'me',
+                who: 'me', actorId: state.profileId,
                 kind: 'CLEAR',
                 flag: linked,
                 ent: flag5.ent,
@@ -289,7 +289,7 @@ export const actionMethods = {
             {
               id: i,
               t: now,
-              who: 'me',
+              who: 'me', actorId: state.profileId,
               kind: 'ANSWER',
               flag: item.id,
             },

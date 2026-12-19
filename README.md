@@ -21,13 +21,18 @@ Only Birat can approve changes into `main`.
 
 ## Run it on your computer (optional)
 
-You need Node.js 20.19 or newer.
+You need Node.js 22.13 or newer for the local SQLite workspace and build tools.
 
 ```
 npm install
 npm run dev      # opens a local preview at http://localhost:5173
 npm run build    # writes the single-file site to dist/index.html
+npm run preview  # serves the build locally with SQLite
 ```
+
+The local server uses `src/server/data/umdat.sqlite` for shared synthetic datasets, flags, records, reasons, demo profiles, saved fixes and audit entries. Browsers connected to the same server share one workspace. Use the profile menu to select or add a demo profile. The static GitHub Pages site runs in memory and cannot share or save changes between visits.
+
+The database is included in the repository as a starting dataset. Local edits change that file. If two browsers edit the workspace at once, the later save may be refused to prevent overwriting the earlier one. The app then offers to reload the shared workspace, which discards the unsaved local changes.
 
 ## Background
 
