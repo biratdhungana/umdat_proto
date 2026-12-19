@@ -2616,6 +2616,36 @@ button.qq:hover {
 .queue-view-head {
   flex: none;
 }
+/* Queue scope: the analyst's assigned industries and provinces, or all of them. */
+.queue-scope {
+  background: var(--card2);
+  color: var(--mute);
+  font-size: calc(12.5px * var(--ts, 1));
+  border-radius: 9px;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 9px;
+  margin: -6px 0 14px;
+  padding: 8px 11px;
+  display: flex;
+}
+.queue-scope.mine {
+  background: var(--accBg);
+  color: var(--accTx);
+}
+.queue-scope-value {
+  color: var(--tx);
+  font-weight: 600;
+}
+.app .queue-scope button {
+  color: var(--acc);
+  margin-left: auto;
+  font-weight: 700;
+}
+.app .queue-scope button:hover {
+  text-decoration: underline;
+}
 .selection-summary {
   background: var(--accBg);
   color: var(--accTx);
@@ -3036,6 +3066,43 @@ button.qq:hover {
     var(--shadow),
     0 0 0 1px var(--line);
   font-weight: 600;
+}
+/* Settings: on/off chips for assigned industry sectors and provinces. */
+.schips {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  max-width: 460px;
+  display: flex;
+}
+.app .schips button {
+  border: 1px solid var(--line);
+  color: var(--mute);
+  font-size: calc(12.5px * var(--ts, 1));
+  border-radius: 999px;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  display: inline-flex;
+}
+.app .schips button.on {
+  border-color: var(--acc);
+  background: var(--accBg);
+  color: var(--accTx);
+  font-weight: 600;
+}
+.app .schips button:disabled {
+  cursor: default;
+}
+.schip-box {
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  width: 11px;
+  height: 11px;
+  flex: none;
+}
+.app .schips button.on .schip-box {
+  background: currentColor;
 }
 .app .stg {
   background: var(--line2);
@@ -4763,6 +4830,25 @@ button.qq:hover {
   font-size: calc(12.5px * var(--ts, 1));
   margin: 0 0 10px;
   line-height: 1.45;
+}
+/* Select files: open the new queue on the analyst's industries and provinces, or on all. */
+.queue-scope-pick {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 16px;
+  display: flex;
+}
+.queue-scope-pick .pick-label {
+  margin: 0;
+}
+.queue-scope-pick .match-hint {
+  flex-basis: 100%;
+  margin: 0;
+}
+.queue-scope-pick .match-hint .mono {
+  color: var(--tx);
+  font-weight: 600;
 }
 .access-list {
   flex-direction: column;

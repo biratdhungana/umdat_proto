@@ -1,11 +1,13 @@
 /**
- * AppController methods: queue items, status and selection; opening and hiding rows; the
- * priority guide; and linking an edit to the unit head's question.
+ * AppController methods: queue items, status and selection; the queue's scope (assigned
+ * industries and provinces, or all); opening and hiding rows; the priority guide; and linking an
+ * edit to the unit head's question.
  */
 import { CELLS } from '../../data/cells.js';
 import { FLAGS, FLAG_BY_ID } from '../../data/flags.js';
 import { QUESTION } from '../../data/question.js';
-import { cellWeight, valueDelta } from '../../utils/cells.js';
+import { STRINGS } from '../../i18n/strings.js';
+import { cellWeight, sectorOf, valueDelta } from '../../utils/cells.js';
 
 export const queueMethods = {
   // A priority label in the queue was clicked: bring "Why records are prioritized" into view
@@ -71,10 +73,33 @@ export const queueMethods = {
         ? 'prog'
         : 'open';
   },
+  // Is the flag in the analyst's assigned industries and provinces? Always true when the queue is
+  // open on all industries and provinces.
+  inScope(flag, state) {
+    var a = state.assignment;
+    return (
+      state.queueScope !== 'mine' ||
+      (a.sectors.indexOf(sectorOf(flag.naics)) >= 0 && a.provs.indexOf(flag.prov) >= 0)
+    );
+  },
+  setQueueScope(scope) {
+    var t = STRINGS[this.state.lang];
+    this.set(
+      {
+        queueScope: scope,
+        qIdx: 0,
+        selectedIds: [],
+        queueSelectionError: false,
+      },
+      'root',
+    );
+    this.toast(scope === 'mine' ? t.tScopeMine : t.tScopeAll);
+  },
   queueItems(state) {
     var self = this;
     var n = FLAGS.filter(function (flag) {
       return (
+        self.inScope(flag, state) &&
         (state.showHiddenResolved || !state.hiddenResolved[flag.id]) &&
         (state.filter === 'all'
           ? true

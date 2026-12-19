@@ -8,6 +8,8 @@ export function renderSelectFiles(app, { vm, resume }) {
     <SelectFilesScreen
       lang={vm.state.lang}
       state={vm.state}
+      assignment={vm.state.assignment}
+      scopeDefault={vm.state.scopeDefault}
       onFirst={(e) =>
         app.setState({
           selectFirst: e,
@@ -58,9 +60,11 @@ export function renderSelectFiles(app, { vm, resume }) {
               };
         })
       }
-      onOpen={() =>
+      onOpen={(scope) =>
         app.setState({
           datasetReady: true,
+          queueScope: scope,
+          qIdx: 0,
           activeMerge: null,
           noFlags: false,
           selectedIds: [],
@@ -76,6 +80,7 @@ export function renderSelectFiles(app, { vm, resume }) {
           datasetReady: true,
           activeMerge: e.id,
           noFlags: !!e.noFlags,
+          queueScope: app.state.scopeDefault,
           selectedIds: [],
           queueSelectionError: false,
           batchIds: [],

@@ -140,14 +140,17 @@ export const viewModelMethods = {
       }),
       state.menu === 'filter' &&
         (c.fm = FILTERS.map(function (filter, index) {
+          var scoped = FLAGS.filter(function (flag) {
+            return self.inScope(flag, state);
+          });
           var o =
             filter === 'all'
-              ? FLAGS.length
+              ? scoped.length
               : filter === 'open'
-                ? FLAGS.filter(function (flag) {
+                ? scoped.filter(function (flag) {
                     return !state.resolved[flag.id];
                   }).length
-                : FLAGS.filter(function (flag) {
+                : scoped.filter(function (flag) {
                     return flag.pri === filter;
                   }).length;
           return {

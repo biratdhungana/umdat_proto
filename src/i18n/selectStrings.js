@@ -69,6 +69,11 @@ export var SELECT_STRINGS = {
       'These files are from two programs and two periods. Choose the same reference period in both columns.',
     matchOn: 'Match on',
     matchHint: 'Keys come from the first file. Both files carry them.',
+    scopeLabel: 'Open the queue on',
+    scopeMine: 'My industries and provinces',
+    scopeAll: 'All industries and provinces',
+    scopeMineHint: 'Only flags in your assigned sectors and provinces (set in Settings):',
+    scopeAllHint: 'Every flag in the files. You can narrow the queue later.',
     matchOk: 'The files match on %1: %2. Your validation queue is ready.',
     noKey:
       'No match: %1 uses %2 and %3 uses %4, so the files share no key. Select a different file.',
@@ -144,6 +149,12 @@ export var SELECT_STRINGS = {
       'Ces fichiers viennent de deux programmes et de deux périodes. Choisissez la même période de référence dans les deux colonnes.',
     matchOn: 'Jumeler selon',
     matchHint: 'Les clés viennent du premier fichier. Les deux fichiers les contiennent.',
+    scopeLabel: 'Ouvrir la file sur',
+    scopeMine: 'Mes industries et provinces',
+    scopeAll: 'Toutes les industries et provinces',
+    scopeMineHint:
+      'Seulement les signalements de vos secteurs et provinces assignés (définis dans Paramètres) :',
+    scopeAllHint: 'Tous les signalements des fichiers. Vous pourrez restreindre la file plus tard.',
     matchOk: 'Les fichiers correspondent selon %1 : %2. Votre file de validation est prête.',
     noKey:
       'Aucune correspondance : %1 utilise %2 et %3, %4; les fichiers n’ont donc aucune clé commune. Sélectionnez un autre fichier.',

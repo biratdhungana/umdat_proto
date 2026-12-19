@@ -1,11 +1,43 @@
 /**
- * Settings page: Profile, Display (language, theme, text size, row density) and Keyboard.
+ * Settings page: Profile, My industries and provinces (the saved queue scope), Display
+ * (language, theme, text size, row density) and Keyboard.
  */
 import * as React from 'react';
 import { Avatar } from '../Avatar.jsx';
 import { Kbd } from '../Kbd.jsx';
 import { ChoiceGroup, PairChoice, SettingsRow, Toggle } from './controls.jsx';
+import { INDUSTRIES, PROVINCES, SECTORS } from '../../data/reference.js';
 import { SETTINGS_STRINGS } from '../../i18n/settingsStrings.js';
+
+// A set of on/off chips, one per option. The last chip that is on can't be turned off.
+function ChipSet({ label, options, value, onChange }) {
+  return (
+    <div className="schips" role="group" aria-label={label}>
+      {options.map((item) => {
+        let on = value.includes(item.v);
+        return (
+          <button
+            key={item.v}
+            className={on ? 'on' : ''}
+            aria-pressed={on}
+            disabled={on && value.length === 1}
+            onClick={() =>
+              onChange(
+                on
+                  ? value.filter((v) => v !== item.v)
+                  : options.map((o) => o.v).filter((v) => v === item.v || value.includes(v)),
+              )
+            }
+          >
+            <span className="schip-box" aria-hidden="true" />
+            {item.code && <span className="mono">{item.code}</span>}
+            <span>{item.l}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
 
 export function SettingsPage({
   lang,
@@ -18,6 +50,10 @@ export function SettingsPage({
   onBack,
   textSize,
   onTextSize,
+  assignment,
+  onAssignment,
+  scopeDefault,
+  onScopeDefault,
 }) {
   let t = SETTINGS_STRINGS[lang];
   let [prefs, setPrefs] = React.useState({
@@ -30,7 +66,7 @@ export function SettingsPage({
       ...n,
       [e]: t,
     }));
-  let sectionIds = ['set-profile', 'set-display', 'set-keys'];
+  let sectionIds = ['set-profile', 'set-scope', 'set-display', 'set-keys'];
   let goToSection = (e) => {
     setSection(e);
     let t = document.getElementById(sectionIds[e]);
@@ -118,6 +154,52 @@ export function SettingsPage({
           </div>
           <div className="card scard" id={sectionIds[1]}>
             <div className="ch">
+              <h2>{t.scope}</h2>
+            </div>
+            <p className="ssub">{t.scopeSub}</p>
+            <SettingsRow t={t.sectors} d={t.sectorsD}>
+              <ChipSet
+                label={t.sectors}
+                value={assignment.sectors}
+                options={SECTORS.map((item) => ({
+                  v: item,
+                  code: item,
+                  l: INDUSTRIES[item][lang],
+                }))}
+                onChange={(sectors) => onAssignment({ ...assignment, sectors })}
+              />
+            </SettingsRow>
+            <SettingsRow t={t.provs} d={t.provsD}>
+              <ChipSet
+                label={t.provs}
+                value={assignment.provs}
+                options={Object.keys(PROVINCES)
+                  .filter((item) => item !== 'CA')
+                  .map((item) => ({
+                    v: item,
+                    l: PROVINCES[item][lang],
+                  }))}
+                onChange={(provs) => onAssignment({ ...assignment, provs })}
+              />
+            </SettingsRow>
+            <SettingsRow t={t.scopeDefault} d={t.scopeDefaultD}>
+              <PairChoice
+                label={t.scopeDefault}
+                value={scopeDefault}
+                a={{
+                  v: 'mine',
+                  l: t.scopeMine,
+                }}
+                b={{
+                  v: 'all',
+                  l: t.scopeAll,
+                }}
+                onPick={onScopeDefault}
+              />
+            </SettingsRow>
+          </div>
+          <div className="card scard" id={sectionIds[2]}>
+            <div className="ch">
               <h2>{t.display}</h2>
             </div>
             <p className="ssub">{t.displaySub}</p>
@@ -178,7 +260,7 @@ export function SettingsPage({
               />
             </SettingsRow>
           </div>
-          <div className="card scard" id={sectionIds[2]}>
+          <div className="card scard" id={sectionIds[3]}>
             <div className="ch">
               <h2>{t.keys}</h2>
             </div>

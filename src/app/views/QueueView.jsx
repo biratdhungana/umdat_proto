@@ -1,6 +1,7 @@
 /**
- * Queue step: flags and the unit head's question, filters, selection, resolved flag hiding,
- * priority-guide links and the side panels.
+ * Queue step: flags and the unit head's question, the scope strip (assigned industries and
+ * provinces, or all), filters, selection, resolved flag hiding, priority-guide links and the
+ * side panels.
  */
 import { Dot, Kbd } from '../../components/Kbd.jsx';
 import { ScrollArea } from '../../components/ScrollArea.jsx';
@@ -57,6 +58,15 @@ export function renderQueue(app, { t, q, tb }) {
             <div className="ch queue-view-head">
               <h2>{q.title}</h2>
               <span className="sub">{q.sub}</span>
+            </div>
+            <div className={'queue-scope' + (q.scope.mine ? ' mine' : '')}>
+              <span className="queue-scope-label">{q.scope.label}</span>
+              {q.scope.value && (
+                <span className="queue-scope-value mono" title={q.scope.tip}>
+                  {q.scope.value}
+                </span>
+              )}
+              <button onClick={q.scope.go}>{q.scope.btn}</button>
             </div>
             <ScrollArea
               className="ftab"

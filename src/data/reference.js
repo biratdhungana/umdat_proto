@@ -1,5 +1,6 @@
 /**
- * Reference lists: provinces, NAICS industries, period labels, filing frequencies and the
+ * Reference lists: provinces, NAICS industries, two-digit sectors and the analyst's default
+ * assigned industries and provinces, period labels, filing frequencies and the
  * reason codes an analyst picks when changing a value. Every label has an en and fr version.
  */
 
@@ -82,6 +83,13 @@ export var INDUSTRIES = {
     en: 'All industries',
     fr: 'Ensemble des industries',
   },
+};
+// Two-digit industry sectors an analyst can be assigned to, in NAICS order (keys of INDUSTRIES).
+export var SECTORS = ['23', '31-33', '48-49', '56', '62', '72'];
+// The analyst's assigned sectors and provinces when the demo starts. Changed in Settings.
+export var DEFAULT_ASSIGNMENT = {
+  sectors: ['23', '48-49'],
+  provs: ['ON', 'NS'],
 };
 export var PERIOD_LABELS = {
   '2025-08': {

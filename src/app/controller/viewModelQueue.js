@@ -5,6 +5,7 @@ import { CLEAN_RECORDS, FLAGS, FLAG_BY_ID, MERGED_FLAGS } from '../../data/flags
 import { QUESTION } from '../../data/question.js';
 import { INDUSTRIES, REASONS, REASON_INDEX } from '../../data/reference.js';
 import { CUT_IN, RELEASE, fmtDayTime, fmtTime } from '../../utils/dates.js';
+import { assignmentLabel } from '../../utils/cells.js';
 import { fmtFlagValue } from '../../utils/display.js';
 import { fill } from '../../utils/format.js';
 
@@ -16,8 +17,10 @@ export const queueViewModelMethods = {
     var c = state.noFlags
       ? 0
       : FLAGS.filter(function (flag) {
-          return !state.resolved[flag.id];
+          return !state.resolved[flag.id] && self.inScope(flag, state);
         }).length;
+    var mine = state.queueScope === 'mine';
+    var scopeLabel = assignmentLabel(state.assignment, lang);
     var l = [];
     o.forEach(function (item, index) {
       if (item.kind === 'flag') {
@@ -125,6 +128,16 @@ export const queueViewModelMethods = {
       title: fill(t.flagsTitle, String(c)),
       sub: t.flagsSub,
       rows: l,
+      scope: {
+        mine: mine,
+        label: mine ? t.scopeMine : t.scopeAll,
+        value: mine ? scopeLabel.short : '',
+        tip: mine ? scopeLabel.full : '',
+        btn: mine ? t.scopeShowAll : t.scopeShowMine,
+        go: i(function () {
+          self.setQueueScope(mine ? 'all' : 'mine');
+        }),
+      },
       mergedRows: u,
       empty: !l.length,
       emptyText: state.noFlags ? t.noFlagsEmpty : t.noMatch,

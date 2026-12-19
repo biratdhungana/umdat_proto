@@ -1,5 +1,6 @@
 /**
- * Select files screen: pair two compatible files to create a validation queue, or resume,
+ * Select files screen: pair two compatible files to create a validation queue, choose whether
+ * it opens on the analyst's assigned industries and provinces or on all of them, or resume,
  * exit or delete work in progress.
  */
 import * as React from 'react';
@@ -15,6 +16,7 @@ import {
   PROGRAMS,
 } from '../data/programs.js';
 import { SELECT_STRINGS } from '../i18n/selectStrings.js';
+import { assignmentLabel } from '../utils/cells.js';
 
 export function FileChoice({ item, selected, onPick, name, title, code, tag }) {
   return (
@@ -99,8 +101,12 @@ export function SelectFilesScreen({
   onDelete,
   resumeStage,
   onResumeActivity,
+  assignment,
+  scopeDefault,
 }) {
   let t2 = SELECT_STRINGS[lang];
+  let [scope, setScope] = React.useState(scopeDefault);
+  let scopeLabel = assignmentLabel(assignment, lang);
   let [sortBy, setSortBy] = React.useState('opened');
   let [sortMenuOpen, setSortMenuOpen] = React.useState(false);
   let [checked, setChecked] = React.useState([]);
@@ -295,7 +301,7 @@ export function SelectFilesScreen({
     if (resumeStage) {
       setSwitchTarget({ newQueue: true });
     } else {
-      onOpen();
+      onOpen(scope);
     }
   };
   return (
@@ -441,6 +447,38 @@ export function SelectFilesScreen({
                 <span className="result-icon" aria-hidden="true" />
               )}
               <span>{compatMessage()}</span>
+            </div>
+          )}
+          {firstFile && secondFile && (
+            <div className="queue-scope-pick">
+              <span className="pick-label" id="queue-scope-label">
+                {t2.scopeLabel}
+              </span>
+              <div className="sseg" role="radiogroup" aria-labelledby="queue-scope-label">
+                {['mine', 'all'].map((item) => (
+                  <button
+                    key={item}
+                    role="radio"
+                    aria-checked={scope === item}
+                    className={scope === item ? 'on' : ''}
+                    onClick={() => setScope(item)}
+                  >
+                    {item === 'mine' ? t2.scopeMine : t2.scopeAll}
+                  </button>
+                ))}
+              </div>
+              <p className="match-hint">
+                {scope === 'mine' ? (
+                  <>
+                    {t2.scopeMineHint}{' '}
+                    <span className="mono" title={scopeLabel.full}>
+                      {scopeLabel.short}
+                    </span>
+                  </>
+                ) : (
+                  t2.scopeAllHint
+                )}
+              </p>
             </div>
           )}
           <div className="select-actions">
@@ -693,7 +731,7 @@ export function SelectFilesScreen({
                   setSwitchTarget(null);
                   if (e) {
                     if (e.newQueue) {
-                      onOpen();
+                      onOpen(scope);
                     } else {
                       onResume(e);
                     }
