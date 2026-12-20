@@ -4,7 +4,7 @@
  * analyst's assigned industries and provinces.
  */
 import { CELLS } from '../data/cells.js';
-import { INDUSTRIES, PROVINCES } from '../data/reference.js';
+import { INDUSTRIES, PROVINCES, PROVINCE_ORDER, SECTORS } from '../data/reference.js';
 import { STRINGS } from '../i18n/strings.js';
 import { isNum } from './format.js';
 
@@ -38,15 +38,27 @@ export function cellWeight(flag, cell) {
   return flag.v === 'EMP' ? 1 : CELLS[flag.cells[0]].emp / CELLS[cell].emp;
 }
 // The two-digit NAICS sector of an industry code, as keyed in INDUSTRIES ("2361" → "23",
-// "3363" → "31-33", "4841" → "48-49").
+// "3363" → "31-33", "4521" → "44-45", "4841" → "48-49").
 export function sectorOf(naics) {
   var two = String(naics).slice(0, 2);
-  return two >= '31' && two <= '33' ? '31-33' : two === '48' || two === '49' ? '48-49' : two;
+  return two >= '31' && two <= '33'
+    ? '31-33'
+    : two === '44' || two === '45'
+      ? '44-45'
+      : two === '48' || two === '49'
+        ? '48-49'
+        : two;
 }
-// Short and full labels for an assignment: "23, 48-49 · ON, NS" and the sector and province names.
+// Short and full labels for an assignment: "23, 48-49 · NS, ON" and the sector and province names.
+// Every sector reads "All industries" and every province and territory reads "Canada".
 export function assignmentLabel(assignment, lang) {
+  var allSectors = assignment.sectors.length === SECTORS.length;
+  var allProvs = assignment.provs.length === PROVINCE_ORDER.length;
   return {
-    short: assignment.sectors.join(', ') + ' · ' + assignment.provs.join(', '),
+    short:
+      (allSectors ? INDUSTRIES.ALL[lang] : assignment.sectors.join(', ')) +
+      ' · ' +
+      (allProvs ? PROVINCES.CA[lang] : assignment.provs.join(', ')),
     full:
       assignment.sectors
         .map(function (sector) {

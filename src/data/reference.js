@@ -1,5 +1,5 @@
 /**
- * Reference lists: provinces, NAICS industries, two-digit sectors and the analyst's default
+ * Reference lists: provinces and territories, NAICS industries, the 20 two-digit sectors and the analyst's default
  * assigned industries and provinces, period labels, filing frequencies and the
  * reason codes an analyst picks when changing a value. Every label has an en and fr version.
  */
@@ -25,11 +25,59 @@ export var PROVINCES = {
     en: 'Nova Scotia',
     fr: 'Nouvelle-Écosse',
   },
+  NL: {
+    en: 'Newfoundland and Labrador',
+    fr: 'Terre-Neuve-et-Labrador',
+  },
+  PE: {
+    en: 'Prince Edward Island',
+    fr: 'Île-du-Prince-Édouard',
+  },
+  NB: {
+    en: 'New Brunswick',
+    fr: 'Nouveau-Brunswick',
+  },
+  MB: {
+    en: 'Manitoba',
+    fr: 'Manitoba',
+  },
+  SK: {
+    en: 'Saskatchewan',
+    fr: 'Saskatchewan',
+  },
+  YT: {
+    en: 'Yukon',
+    fr: 'Yukon',
+  },
+  NT: {
+    en: 'Northwest Territories',
+    fr: 'Territoires du Nord-Ouest',
+  },
+  NU: {
+    en: 'Nunavut',
+    fr: 'Nunavut',
+  },
   CA: {
     en: 'Canada',
     fr: 'Canada',
   },
 };
+// Provinces and territories an analyst can be assigned to, in the standard east-to-west order.
+export var PROVINCE_ORDER = [
+  'NL',
+  'PE',
+  'NS',
+  'NB',
+  'QC',
+  'ON',
+  'MB',
+  'SK',
+  'AB',
+  'BC',
+  'YT',
+  'NT',
+  'NU',
+];
 export var INDUSTRIES = {
   2361: {
     en: 'Residential building construction',
@@ -79,17 +127,95 @@ export var INDUSTRIES = {
     en: 'Transportation and warehousing',
     fr: 'Transport et entreposage',
   },
+  11: {
+    en: 'Agriculture, forestry, fishing and hunting',
+    fr: 'Agriculture, foresterie, pêche et chasse',
+  },
+  21: {
+    en: 'Mining, quarrying, and oil and gas extraction',
+    fr: 'Extraction minière, exploitation en carrière, et extraction de pétrole et de gaz',
+  },
+  22: {
+    en: 'Utilities',
+    fr: 'Services publics',
+  },
+  41: {
+    en: 'Wholesale trade',
+    fr: 'Commerce de gros',
+  },
+  '44-45': {
+    en: 'Retail trade',
+    fr: 'Commerce de détail',
+  },
+  51: {
+    en: 'Information and cultural industries',
+    fr: 'Industrie de l’information et industrie culturelle',
+  },
+  52: {
+    en: 'Finance and insurance',
+    fr: 'Finance et assurances',
+  },
+  53: {
+    en: 'Real estate and rental and leasing',
+    fr: 'Services immobiliers et services de location et de location à bail',
+  },
+  54: {
+    en: 'Professional, scientific and technical services',
+    fr: 'Services professionnels, scientifiques et techniques',
+  },
+  55: {
+    en: 'Management of companies and enterprises',
+    fr: 'Gestion de sociétés et d’entreprises',
+  },
+  61: {
+    en: 'Educational services',
+    fr: 'Services d’enseignement',
+  },
+  71: {
+    en: 'Arts, entertainment and recreation',
+    fr: 'Arts, spectacles et loisirs',
+  },
+  81: {
+    en: 'Other services (except public administration)',
+    fr: 'Autres services (sauf les administrations publiques)',
+  },
+  91: {
+    en: 'Public administration',
+    fr: 'Administrations publiques',
+  },
   ALL: {
     en: 'All industries',
     fr: 'Ensemble des industries',
   },
 };
-// Two-digit industry sectors an analyst can be assigned to, in NAICS order (keys of INDUSTRIES).
-export var SECTORS = ['23', '31-33', '48-49', '56', '62', '72'];
+// The 20 two-digit NAICS sectors an analyst can be assigned to, in NAICS order (keys of INDUSTRIES).
+// The synthetic flags only fall in 23, 31-33, 48-49, 56, 62 and 72.
+export var SECTORS = [
+  '11',
+  '21',
+  '22',
+  '23',
+  '31-33',
+  '41',
+  '44-45',
+  '48-49',
+  '51',
+  '52',
+  '53',
+  '54',
+  '55',
+  '56',
+  '61',
+  '62',
+  '71',
+  '72',
+  '81',
+  '91',
+];
 // The analyst's assigned sectors and provinces when the demo starts. Changed in Settings.
 export var DEFAULT_ASSIGNMENT = {
   sectors: ['23', '48-49'],
-  provs: ['ON', 'NS'],
+  provs: ['NS', 'ON'],
 };
 export var PERIOD_LABELS = {
   '2025-08': {

@@ -6,39 +6,54 @@ import * as React from 'react';
 import { Avatar } from '../Avatar.jsx';
 import { Kbd } from '../Kbd.jsx';
 import { ChoiceGroup, PairChoice, SettingsRow, Toggle } from './controls.jsx';
-import { INDUSTRIES, PROVINCES, SECTORS } from '../../data/reference.js';
+import { INDUSTRIES, PROVINCES, PROVINCE_ORDER, SECTORS } from '../../data/reference.js';
 import { SETTINGS_STRINGS } from '../../i18n/settingsStrings.js';
 
-// A set of on/off chips, one per option. The last chip that is on can't be turned off.
-function ChipSet({ label, options, value, onChange }) {
+// A full-width settings row with a grid of checkboxes, one per option, and a Select all link.
+// The last option that is on can't be turned off, so an assignment is never empty.
+function CheckGridRow({ title, desc, allLabel, options, value, onChange }) {
+  let order = options.map((o) => o.v);
   return (
-    <div className="schips" role="group" aria-label={label}>
-      {options.map((item) => {
-        let on = value.includes(item.v);
-        return (
-          <button
-            key={item.v}
-            className={on ? 'on' : ''}
-            aria-pressed={on}
-            disabled={on && value.length === 1}
-            onClick={() =>
-              onChange(
-                on
-                  ? value.filter((v) => v !== item.v)
-                  : options.map((o) => o.v).filter((v) => v === item.v || value.includes(v)),
-              )
-            }
-          >
-            <span className="schip-box" aria-hidden="true" />
-            {item.code && <span className="mono">{item.code}</span>}
-            <span>{item.l}</span>
-          </button>
-        );
-      })}
+    <div className="srow swide">
+      <div className="srl">
+        <div className="srt">{title}</div>
+        <div className="srd">{desc}</div>
+      </div>
+      <button
+        className="sall"
+        disabled={value.length === order.length}
+        onClick={() => onChange(order)}
+      >
+        {allLabel}
+      </button>
+      <div className="sgrid" role="group" aria-label={title}>
+        {options.map((item) => {
+          let on = value.includes(item.v);
+          return (
+            <button
+              key={item.v}
+              className={on ? 'on' : ''}
+              role="checkbox"
+              aria-checked={on}
+              disabled={on && value.length === 1}
+              onClick={() =>
+                onChange(
+                  on
+                    ? value.filter((v) => v !== item.v)
+                    : order.filter((v) => v === item.v || value.includes(v)),
+                )
+              }
+            >
+              <span className="schk" aria-hidden="true" />
+              <span className="mono scode">{item.v}</span>
+              <span className="sname">{item.l}</span>
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }
-
 export function SettingsPage({
   lang,
   dark,
@@ -157,31 +172,28 @@ export function SettingsPage({
               <h2>{t.scope}</h2>
             </div>
             <p className="ssub">{t.scopeSub}</p>
-            <SettingsRow t={t.sectors} d={t.sectorsD}>
-              <ChipSet
-                label={t.sectors}
-                value={assignment.sectors}
-                options={SECTORS.map((item) => ({
-                  v: item,
-                  code: item,
-                  l: INDUSTRIES[item][lang],
-                }))}
-                onChange={(sectors) => onAssignment({ ...assignment, sectors })}
-              />
-            </SettingsRow>
-            <SettingsRow t={t.provs} d={t.provsD}>
-              <ChipSet
-                label={t.provs}
-                value={assignment.provs}
-                options={Object.keys(PROVINCES)
-                  .filter((item) => item !== 'CA')
-                  .map((item) => ({
-                    v: item,
-                    l: PROVINCES[item][lang],
-                  }))}
-                onChange={(provs) => onAssignment({ ...assignment, provs })}
-              />
-            </SettingsRow>
+            <CheckGridRow
+              title={t.sectors}
+              desc={t.sectorsD}
+              allLabel={t.selectAll}
+              value={assignment.sectors}
+              options={SECTORS.map((item) => ({
+                v: item,
+                l: INDUSTRIES[item][lang],
+              }))}
+              onChange={(sectors) => onAssignment({ ...assignment, sectors })}
+            />
+            <CheckGridRow
+              title={t.provs}
+              desc={t.provsD}
+              allLabel={t.selectAll}
+              value={assignment.provs}
+              options={PROVINCE_ORDER.map((item) => ({
+                v: item,
+                l: PROVINCES[item][lang],
+              }))}
+              onChange={(provs) => onAssignment({ ...assignment, provs })}
+            />
             <SettingsRow t={t.scopeDefault} d={t.scopeDefaultD}>
               <PairChoice
                 label={t.scopeDefault}

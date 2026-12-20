@@ -160,6 +160,12 @@ export function renderQueue(app, { t, q, tb }) {
                     ✓
                   </span>
                   <span>{q.emptyText}</span>
+                  {q.emptyShowAll && (
+                    <button className="queue-empty-all" onClick={q.scope.go}>
+                      {q.emptyShowAll}
+                      <span aria-hidden="true">→</span>
+                    </button>
+                  )}
                 </div>
               )}
             </ScrollArea>

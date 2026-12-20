@@ -20,6 +20,13 @@ export const queueViewModelMethods = {
           return !state.resolved[flag.id] && self.inScope(flag, state);
         }).length;
     var mine = state.queueScope === 'mine';
+    // Nothing at all falls in the analyst's industries and provinces (not just the filter).
+    var scopeEmpty =
+      mine &&
+      !state.noFlags &&
+      !FLAGS.some(function (flag) {
+        return self.inScope(flag, state);
+      });
     var scopeLabel = assignmentLabel(state.assignment, lang);
     var l = [];
     o.forEach(function (item, index) {
@@ -140,7 +147,8 @@ export const queueViewModelMethods = {
       },
       mergedRows: u,
       empty: !l.length,
-      emptyText: state.noFlags ? t.noFlagsEmpty : t.noMatch,
+      emptyText: state.noFlags ? t.noFlagsEmpty : scopeEmpty ? t.scopeEmpty : t.noMatch,
+      emptyShowAll: scopeEmpty ? t.scopeShowAll : '',
       more: t.more,
       view: state.queueView,
       hiddenResolvedCount: Object.keys(state.hiddenResolved).filter(function (id) {

@@ -2646,6 +2646,14 @@ button.qq:hover {
 .app .queue-scope button:hover {
   text-decoration: underline;
 }
+.app .queue-empty-all {
+  color: var(--acc);
+  margin-left: auto;
+  font-weight: 700;
+}
+.app .queue-empty-all:hover {
+  text-decoration: underline;
+}
 .selection-summary {
   background: var(--accBg);
   color: var(--accTx);
@@ -3067,42 +3075,73 @@ button.qq:hover {
     0 0 0 1px var(--line);
   font-weight: 600;
 }
-/* Settings: on/off chips for assigned industry sectors and provinces. */
-.schips {
+/* Settings: a full-width row with a grid of checkboxes (assigned sectors and provinces). */
+.srow.swide {
   flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 6px;
-  max-width: 460px;
-  display: flex;
+  align-items: flex-start;
+  row-gap: 12px;
 }
-.app .schips button {
+.app .srow.swide .sall {
+  color: var(--acc);
+  font-size: calc(13px * var(--ts, 1));
+  flex: none;
+  font-weight: 600;
+}
+.app .srow.swide .sall:not(:disabled):hover {
+  text-decoration: underline;
+}
+.app .srow.swide .sall:disabled {
+  color: var(--faint);
+  cursor: default;
+}
+.sgrid {
+  flex-basis: 100%;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 6px;
+  display: grid;
+}
+.app .sgrid button {
   border: 1px solid var(--line);
   color: var(--mute);
   font-size: calc(12.5px * var(--ts, 1));
-  border-radius: 999px;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 11px;
-  display: inline-flex;
+  text-align: left;
+  border-radius: 8px;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 10px;
+  line-height: 1.35;
+  display: flex;
 }
-.app .schips button.on {
+.app .sgrid button:hover {
+  border-color: var(--line2);
+}
+.app .sgrid button.on {
   border-color: var(--acc);
   background: var(--accBg);
   color: var(--accTx);
-  font-weight: 600;
 }
-.app .schips button:disabled {
+.app .sgrid button:disabled {
   cursor: default;
 }
-.schip-box {
+.schk {
   border: 1.5px solid currentColor;
   border-radius: 3px;
-  width: 11px;
-  height: 11px;
   flex: none;
+  width: 12px;
+  height: 12px;
+  margin-top: 2px;
 }
-.app .schips button.on .schip-box {
+.app .sgrid button.on .schk {
   background: currentColor;
+}
+.scode {
+  color: var(--tx);
+  flex: none;
+  min-width: 38px;
+  font-weight: 600;
+}
+.app .sgrid button.on .sname {
+  font-weight: 600;
 }
 .app .stg {
   background: var(--line2);
