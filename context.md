@@ -10,12 +10,12 @@ The prototype shows one workspace where an analyst can work through validation f
 
 - **Live site:** https://biratdhungana.github.io/umdat_proto/
 - **All data is synthetic.** The keyboard help overlay (?) says it is a concept prototype, not an official Statistics Canada system.
-- **No back end.** Everything runs in the browser. Nothing is saved between page loads.
+- **Shared local workspace.** The local Vite server uses SQLite for synthetic data, profiles, saved fixes, drafts and audit entries. The static GitHub Pages build runs in browser memory and has no shared storage.
 - **Desktop first, fits any window size or zoom.** The layout adapts to the window size, browser zoom and the Settings text size down to a minimum width of 880 px (about 150% zoom on a 1366 px laptop screen); below that the page scrolls sideways. On short or zoomed-in windows the main area scrolls instead of squeezing lists.
 
 ## 2. Rules for every change
 
-1. **Prototype code lives in `src/`.** Never edit `dist/`. Never paste in a compiled `index.html` from the live site. The root `index.html` is only the page shell. Outside `src/`, only touch the documentation files listed in section 12, and only to keep them accurate.
+1. **Prototype code lives in `src/`.** Never edit `dist/`. Never paste in a compiled `index.html` from the live site. The root `index.html` is only the page shell. The Vite configuration connects the local SQLite middleware. Outside `src/`, keep documentation accurate and update configuration when the local server requires it.
 2. **Change only what the request asks for.** Don't reformat, rename or "clean up" code you were not asked to touch. Small changes are easier to review and less likely to clash with teammates' work.
 3. **English and French, always.** All on-screen text lives in `src/i18n/` (and a few component files). If you add or change text, do it in both `en` and `fr`. French is machine-drafted, so mention new French text in the pull request.
 4. **Keep it keyboard-first.** Don't break existing shortcuts (section 7). If you add or change one, also update the keyboard help overlay (`vmHelp` in `src/app/controller/viewModel.js`) and the footer hints (`footKeys`, same file).
@@ -33,12 +33,15 @@ The prototype shows one workspace where an analyst can work through validation f
 - Plain CSS in `src/styles/`, with no CSS framework.
 - GitHub Actions builds every pull request into a preview link and deploys `main` to GitHub Pages.
 
-Commands (Node.js 20.19 or newer):
+The local server uses the built-in `node:sqlite` module. Use Node.js 22.13 or newer.
+
+Commands:
 
 ```
 npm install      # once
 npm run dev      # local preview at http://localhost:5173 that reloads as you edit
 npm run build    # writes dist/index.html
+npm run preview # serves the build locally with the shared SQLite workspace
 npm run format   # formats src/ with Prettier (same settings as the existing code)
 ```
 
@@ -108,6 +111,10 @@ src/components/                reusable pieces: ScrollArea, ReasonPicker, Profil
                                MultiPick (dropdown of checkboxes for industries or provinces),
                                settings/SettingsPage.jsx and settings/controls.jsx
 src/data/                      synthetic data (section 8)
+src/server/
+  store.js                     SQLite schema, seed and shared workspace storage
+  middleware.js                local Vite API for the workspace and demo profiles
+  data/umdat.sqlite            shared synthetic database
 src/i18n/
   strings.js                   main workspace text (en and fr)
   selectStrings.js             Select files text
@@ -170,7 +177,7 @@ These are listed in the in-app help overlay (`vmHelp`) and handled in `src/app/c
 | Enter | Open, or go to the next step |
 | Esc | Back one step |
 | C | Close the record without saving its draft |
-| Ctrl Q | Start over (discards all work) |
+| Ctrl Q | Start over (returns to file selection when using SQLite; saved shared work remains) |
 | L | Link an edit to the question |
 | F | Filter the flags |
 | Ctrl K / ⌘ K | Jump to (search) a record |
@@ -190,7 +197,8 @@ These are listed in the in-app help overlay (`vmHelp`) and handled in `src/app/c
 - **Reason codes** (`src/data/reference.js`): DUPL, UNIT, IMPUT, CONF, PAYFQ, ACCEPT, OTHER.
 - **Industries and provinces** (`src/data/reference.js`): the queue dropdowns list all 20 two-digit NAICS sectors (`SECTORS`, names in `INDUSTRIES`) and all 13 provinces and territories (`PROVINCE_ORDER`, east to west, names in `PROVINCES`). The flags only fall in six sectors (23, 31-33, 48-49, 56, 62, 72) and five provinces (ON, QC, BC, AB, NS).
 - **Programs and files** (`src/data/programs.js`): BPS (the team edits it) and PD7 and LFS (view only), three reference periods, and bronze (as received), silver (in progress) and gold (validated) files.
-- **Audit trail** (`src/data/audit.js`): entries that exist when the demo starts. New commits are added in the app's state.
+- **Audit trail** (`src/data/audit.js`): initial entries seed SQLite. New commits append entries to the database when using the local server.
+- **Shared workspace** (`src/server/data/umdat.sqlite`): stores the synthetic file and queue catalog, flags, records, cells, reasons, demo profiles, saved fixes, drafts and audit entries. The local server shares one workspace across connected browsers. The profile selector assigns a demo name to new entries without changing sign-in. Static builds use the original in-memory data.
 
 Terms used in the code: `cur` is the current value, `opts` the fix options, `rec` a micro record (`h`, `s`, `o` = hourly, salaried and other employees; `pay` = payroll; `hrs` = hours), `ly` last year, `pawe` PD7 average monthly earnings, `v` the variable (`EMP`, `AWE`, `HRS`), `pri` the priority, `act` the item currently open.
 
@@ -234,6 +242,7 @@ Run this after every change, locally (`npm run dev`) or on the pull request's pr
 6. Press Shift L (French) and Shift D (dark) and check the screen you changed in both.
 7. Zoom the browser to 150% (Ctrl + or ⌘ +), or make the window narrow and short, and check the screen you changed still fits without scrolling sideways. Reset the zoom afterwards.
 8. Check the browser console for errors.
+9. With the local server running, open a second browser window. Select a demo profile, commit a fix, and check that the other window shows the saved fix and audit entry after returning to the queue or refreshing. Reload the page and confirm the work remains.
 
 ## 12. Keeping the documentation accurate
 

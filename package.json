@@ -5,10 +5,11 @@
   "description": "UMDAT concept prototype for the Statistics Canada SEPH validation team (Queen’s MDPM capstone, Team COBOL).",
   "type": "module",
   "engines": {
-    "node": ">=20.19"
+    "node": ">=22.13"
   },
   "scripts": {
     "dev": "vite",
+    "preview": "vite preview",
     "build": "vite build",
     "preview": "vite preview",
     "format": "prettier --write src",

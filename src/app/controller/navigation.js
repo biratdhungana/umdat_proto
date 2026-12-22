@@ -11,6 +11,7 @@ import { STRINGS } from '../../i18n/strings.js';
 import { CUT_IN, fmtDayTime } from '../../utils/dates.js';
 import { fmtPctAbs, withPeriod } from '../../utils/display.js';
 import { fill, fmtInt, fmtSigned } from '../../utils/format.js';
+import { sharedState } from './sharedWorkspace.js';
 
 export const navigationMethods = {
   stepOK(step, state) {
@@ -386,7 +387,7 @@ export const navigationMethods = {
             {
               id: r,
               t: now,
-              who: 'me',
+              who: 'me', actorId: state.profileId,
               kind: 'REVIEW',
             },
           ]),
@@ -587,7 +588,10 @@ export const navigationMethods = {
     var state = this.state;
     this.loadT = Date.now();
     var t = this.initState(state.lang, state.dark, null);
+    if (this.sharedReady) Object.assign(t, sharedState(state), {
+      profiles: state.profiles, profileId: state.profileId, sharedStatus: state.sharedStatus,
+    });
     this.set(t, 'root');
-    this.toast(STRINGS[state.lang].tReset);
+    this.toast(this.sharedReady ? STRINGS[state.lang].sharedReset : STRINGS[state.lang].tReset);
   },
 };

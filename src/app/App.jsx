@@ -66,6 +66,12 @@ export class App extends AppController {
           hd,
           tb,
         })}
+        {vm.state.sharedStatus === 'blocked' && (
+          <div className="shared-warning" role="alert">
+            <span>{t.sharedBlocked}</span>
+            <button className="tp" onClick={() => this.reloadSharedWorkspace()}>{t.sharedReload}</button>
+          </div>
+        )}
         {!vm.state.settings && vm.state.entry === 'login' && (
           <LoginPage
             lang={vm.state.lang}
@@ -174,7 +180,7 @@ export class App extends AppController {
           <SettingsPage
             lang={vm.state.lang}
             dark={vm.state.dark}
-            name={t.userName}
+            name={vm.state.profiles.find((p) => p.id === vm.state.profileId)?.name[vm.state.lang] || t.userName}
             hints={!vm.state.noHints}
             onHints={(e) =>
               this.setState({

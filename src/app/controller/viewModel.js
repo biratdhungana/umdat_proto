@@ -360,7 +360,7 @@ export const viewModelMethods = {
           },
           {
             k: ['Ctrl', 'Q'],
-            l: e.h_exit,
+            l: this.sharedReady ? e.sharedHelpExit : e.h_exit,
           },
         ],
       },

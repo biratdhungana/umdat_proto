@@ -151,7 +151,7 @@ export function renderConfirm(app, { t, ov }) {
       <div className="scrim" onClick={ov.noConfirm} />
       <div className="modal confirm" role="alertdialog" aria-label={t.startTitle}>
         <h2>{t.startTitle}</h2>
-        <p className="ptxt">{t.startBody}</p>
+        <p className="ptxt">{app.sharedReady ? t.sharedStartBody : t.startBody}</p>
         <div className="dbtns">
           <button className="cta" onClick={ov.noConfirm}>
             <span>{t.startNo}</span>

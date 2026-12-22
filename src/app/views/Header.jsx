@@ -28,6 +28,7 @@ export function renderHeader(app, { t, vm, hd, tb }) {
         </div>
       )}
       <div className="hdr">
+        {!vm.state.entry && <span className="clock">{vm.state.sharedStatus === 'local' ? t.sharedLocal : t.sharedConnected}</span>}
         {!vm.state.entry && <span className="clock">{hd.clock}</span>}
         <button
           className="seg"
@@ -57,7 +58,13 @@ export function renderHeader(app, { t, vm, hd, tb }) {
         </button>
         {!vm.state.entry && (
           <ProfileMenu
-            name={t.userName}
+            name={vm.state.profiles.find((p) => p.id === vm.state.profileId)?.name[vm.state.lang] || t.userName}
+            demoProfiles={vm.state.profiles}
+            profileId={vm.state.profileId}
+            profileLabels={{ select: t.demoProfile, name: t.newProfile, add: t.addProfile, error: t.profileError }}
+            lang={vm.state.lang}
+            onProfile={(profileId) => app.setState({ profileId })}
+            onAddProfile={(name) => app.addDemoProfile(name)}
             org={vm.state.lang === 'fr' ? 'Statistique Canada' : 'Statistics Canada'}
             tip={
               vm.state.lang === 'fr'
@@ -84,7 +91,11 @@ export function renderHeader(app, { t, vm, hd, tb }) {
             }
             onLogout={() => {
               app.loadT = Date.now();
-              app.setState(app.initState(vm.state.lang, vm.state.dark, 'login'));
+              const reset = app.initState(vm.state.lang, vm.state.dark, 'login');
+              if (app.sharedReady) Object.assign(reset, app.sharedSnapshot(), {
+                profiles: vm.state.profiles, profileId: vm.state.profileId, sharedStatus: vm.state.sharedStatus,
+              });
+              app.setState(reset);
             }}
           />
         )}

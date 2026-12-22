@@ -4,8 +4,11 @@
 import * as React from 'react';
 import { AVATAR_PHOTO, Avatar } from './Avatar.jsx';
 
-export function ProfileMenu({ name, org, tip, settings, logout, onSettings, onLogout, dataset }) {
+export function ProfileMenu({ name, org, tip, settings, logout, onSettings, onLogout, dataset,
+  demoProfiles, profileId, profileLabels, lang, onProfile, onAddProfile }) {
   let [open, setOpen] = React.useState(false);
+  let [newName, setNewName] = React.useState('');
+  let [profileError, setProfileError] = React.useState(false);
   let rootRef = React.useRef(null);
   React.useEffect(() => {
     if (!open) {
@@ -48,9 +51,28 @@ export function ProfileMenu({ name, org, tip, settings, logout, onSettings, onLo
             <Avatar tip={tip} />
             <div className="umi">
               <div className="umm">{name}</div>
-              <div className="ume">a.analyst@statcan.gc.ca</div>
+              <div className="ume">{demoProfiles?.length ? profileLabels.select : 'a.analyst@statcan.gc.ca'}</div>
             </div>
           </div>
+          {!!demoProfiles?.length && (
+            <form className="demo-profile" onSubmit={async (event) => {
+              event.preventDefault();
+              const ok = await onAddProfile(newName);
+              setProfileError(!ok);
+              if (ok) setNewName('');
+            }}>
+              <label>{profileLabels.select}
+                <select value={profileId} onChange={(event) => { onProfile(event.target.value); setOpen(false); }}>
+                  {demoProfiles.map((p) => <option key={p.id} value={p.id}>{p.name[lang]}</option>)}
+                </select>
+              </label>
+              <label>{profileLabels.name}
+                <input value={newName} maxLength={80} required onChange={(event) => setNewName(event.target.value)} />
+              </label>
+              <button className="tp" type="submit">{profileLabels.add}</button>
+              {profileError && <span role="alert">{profileLabels.error}</span>}
+            </form>
+          )}
           {dataset && (
             <div className="uma umd" role="group" aria-label={dataset.title}>
               <div className="umh">{dataset.title}</div>
