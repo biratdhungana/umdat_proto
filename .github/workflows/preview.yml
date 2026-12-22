@@ -29,10 +29,10 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install and build
+      - name: Install and check
         run: |
           npm ci
-          npm run build
+          bash scripts/check.sh
 
   preview:
     needs: build

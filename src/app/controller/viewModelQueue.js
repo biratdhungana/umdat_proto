@@ -134,7 +134,9 @@ export const queueViewModelMethods = {
         return state.hiddenResolved[id] && state.resolved[id];
       }).length,
       showHiddenResolved: !!state.showHiddenResolved,
-      showHiddenResolvedLabel: state.showHiddenResolved ? t.hideHiddenResolved : t.showHiddenResolved,
+      showHiddenResolvedLabel: state.showHiddenResolved
+        ? t.hideHiddenResolved
+        : t.showHiddenResolved,
       toggleHiddenResolved: i(function () {
         self.set(
           {
