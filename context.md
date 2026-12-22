@@ -77,9 +77,9 @@ src/app/
     navigation.js              moving between steps, main Continue button, Back, Cancel, reopen, start over
     actions.js                 choosing a fix, reasons, commit (writes the audit entry), link, filters, language, theme, jump
     keyboard.js                all keyboard shortcuts (onKey, then one handler per step or menu)
-    queue.js                   queue items, status, selection, queue scope (assigned industries and
-                               provinces, or all), opening rows, pointing to the priority guide,
-                               linking to the question
+    queue.js                   queue items, status, selection, narrowing to chosen industries and
+                               provinces, opening rows, pointing to the priority guide, linking to
+                               the question
     drafts.js                  the analyst's unsaved choices per flag, and validation
     records.js                 complete-record editing (components behind a total, prorating, rule checks)
     viewModel.js               renderVals(), toolbar, footer key hints, help overlay, jump list
@@ -101,10 +101,11 @@ src/app/
 src/screens/
   LoginPage.jsx                sign-in (demo credentials pre-filled)
   WelcomePage.jsx              welcome page after sign-in
-  SelectFilesScreen.jsx        pair two files to create a queue, choose to open it on your industries
-                               and provinces or on all, or resume work in progress
+  SelectFilesScreen.jsx        pair two files to create a queue (optionally narrowed to chosen
+                               industries and provinces), or resume work in progress
 src/components/                reusable pieces: ScrollArea, ReasonPicker, ProfileMenu, Avatar,
                                Kbd (key hints), BatchCard, ChangeCard, RuleChecks, CanadaWordmark,
+                               MultiPick (dropdown of checkboxes for industries or provinces),
                                settings/SettingsPage.jsx and settings/controls.jsx
 src/data/                      synthetic data (section 8)
 src/i18n/
@@ -115,8 +116,8 @@ src/i18n/
 src/utils/
   format.js                    numbers, money, percentages in EN/FR; fill() for %1 placeholders
   dates.js                     scenario calendar and date/time formatting
-  cells.js                     Industry × Geography cell keys, how a unit moves a cell, the two-digit
-                               sector of an industry, the label for an assignment
+  cells.js                     Industry × Geography cell keys, how a unit moves a cell, and the
+                               two-digit sector of an industry
   display.js                   formatting flag and record values for display
   recordMath.js                record arithmetic (splitting totals, derived values)
 src/styles/
@@ -139,7 +140,7 @@ public/.nojekyll               tells GitHub Pages to serve files as they are
 | Change Settings or the profile menu | `src/components/settings/` and `src/components/ProfileMenu.jsx` |
 | Add a new reason code | `REASONS` in `src/data/reference.js` (code plus `en` and `fr`) |
 | Change the freeze dates (cut-in, release) | `src/utils/dates.js` |
-| Change the analyst's assigned industries and provinces when the demo starts | `DEFAULT_ASSIGNMENT` in `src/data/reference.js` |
+| Change the industries or provinces the queue can be narrowed to | `SECTORS`, `PROVINCE_ORDER`, `INDUSTRIES` and `PROVINCES` in `src/data/reference.js` |
 
 To find where something on screen comes from, search the code for its English text. That leads you to a key in `src/i18n/`; then search for that key (for example `t.freezeDay`) to find where it is used.
 
@@ -147,8 +148,8 @@ To find where something on screen comes from, search the code for its English te
 
 1. **Sign in** (`screens/LoginPage.jsx`): the demo credentials are pre-filled (`a.analyst@statcan.gc.ca` / `1234`). Any other values show an error.
 2. **Welcome** (`screens/WelcomePage.jsx`): shows today's date and a button to continue to file selection.
-3. **Select files** (`screens/SelectFilesScreen.jsx`): pick a program and period, then a first file (bronze, silver or gold) and a second file to compare it with. The app checks that the pair can be matched (for example on enterprise ID). Once both files are picked, "Open the queue on" offers My industries and provinces (the analyst's assignment from Settings, shown as codes such as `23, 48-49 · NS, ON`; every sector reads All industries and every province and territory reads Canada) or All industries and provinces; it starts on the "Open new queues on" choice from Settings. Create queue then opens the validation queue. Resuming an in-progress dataset uses the Settings choice. Work already in progress can be resumed, exited or deleted here. When leaving an in-progress activity to resume another dataset or create a new queue, a confirmation says that changes will be saved.
-4. **Queue** (`views/QueueView.jsx`): validation flags sorted by priority (High, Medium, Low), plus the unit head's question Q-07. A strip above the list shows the queue's scope: "Your industries and provinces" with the assignment codes (full names on hover) and Show all, or "All industries and provinces" with Only my industries and provinces. Switching clears the selection. The scope narrows the flagged list, its open count and the Filter menu counts; Full merged data, Jump to record and Q-07 always cover everything. A flag is in scope when its two-digit sector and its province are both assigned. Analysts can filter, select several flags as a batch, hide resolved flags from the flagged list for the current session, show hidden resolved flags again, view merged data, or see "no flags" views. The Hide action appears only on resolved flags. The Show hidden resolved flags control is enabled after at least one resolved flag is hidden. Each priority label (High, Medium, Low) is an underlined link: clicking it scrolls the "Why records are prioritized" guide into view and highlights it with a pulsing blue border and the matching row in its priority colour for about three seconds. The flag list fills the window height but always keeps room for about four rows; on narrow windows the side panels move below it.
+3. **Select files** (`screens/SelectFilesScreen.jsx`): pick a program and period, then a first file (bronze, silver or gold) and a second file to compare it with. The app checks that the pair can be matched (for example on enterprise ID). Once both files are picked, optional Industries and Provinces dropdowns can narrow the new queue; both start on All, so by default the queue shows every flag. Nothing is assigned to the analyst. Create queue opens the validation queue. Work already in progress can be resumed, exited or deleted here. When leaving an in-progress activity to resume another dataset or create a new queue, a confirmation says that changes will be saved.
+4. **Queue** (`views/QueueView.jsx`): validation flags sorted by priority (High, Medium, Low), plus the unit head's question Q-07. A "Show flags for" strip above the list has the same Industries and Provinces dropdowns, so the analyst can narrow or widen the queue at any time, and a Clear link when anything is picked. Each dropdown lists every choice with its code and how many flags it holds; picking none means all. A flag shows when its two-digit sector and its province both match (or that dropdown is on All). The choice narrows the flagged list, its open count and the Filter menu counts, and unselects flags that drop out; Full merged data, Jump to record and Q-07 always cover everything. If no flag matches, the list says "No flags in the selected industries and provinces" with a Show all link. Analysts can filter, select several flags as a batch, hide resolved flags from the flagged list for the current session, show hidden resolved flags again, view merged data, or see "no flags" views. The Hide action appears only on resolved flags. The Show hidden resolved flags control is enabled after at least one resolved flag is hidden. Each priority label (High, Medium, Low) is an underlined link: clicking it scrolls the "Why records are prioritized" guide into view and highlights it with a pulsing blue border and the matching row in its priority colour for about three seconds. The flag list fills the window height but always keeps room for about four rows; on narrow windows the side panels move below it.
 5. **Find** (`views/FindRecordView.jsx`, `views/FindCellView.jsx`): the record view shows a unit's record, its history, what explains the variation, and a "Changes to this record" card with the value before the edit and after it (blank until a fix is picked). The cell view starts from an Industry × Geography cell (the Q-07 path) and shows which unit drives the change.
 6. **Edit** (`views/EditView.jsx`): a "You are changing" strip, the suggested fixes, a manual value, the reason code (press R), a note (press N) and, where needed, complete-record editing so that every component behind a total is fixed together.
 7. **Impact** (`views/ImpactView.jsx`): what the change does to the cell and every parent cell.
@@ -156,7 +157,7 @@ To find where something on screen comes from, search the code for its English te
 
 On Find, Edit and Impact the main button (Choose a fix, Preview impact, Continue) sits at the bottom right of the page, under a divider line, like Create queue on Select files and Open on the Queue. On the other steps it stays at the right end of the toolbar. Enter works the same either way.
 
-Also available from anywhere: the **audit trail** drawer (A), **Jump to record** (Ctrl K or ⌘ K), **keyboard help** (?), **Settings** (profile menu: Profile; Queue, where "My industries and provinces" sets the assigned sectors (all 20 two-digit NAICS sectors) and provinces and territories (all 13) as grids of checkboxes, each with Select all, and whether new queues open on them; Display; Keyboard. At least one sector and one province or territory stay on. The assignment and choice are kept through Start over but not through a page reload; Esc out of Settings currently leaves the Select files screen blank, use Back to work), **Start over** (Ctrl Q), English/French and light/dark.
+Also available from anywhere: the **audit trail** drawer (A), **Jump to record** (Ctrl K or ⌘ K), **keyboard help** (?), **Settings** (profile menu), **Start over** (Ctrl Q), English/French and light/dark.
 
 ## 7. Keyboard shortcuts
 
@@ -187,7 +188,7 @@ These are listed in the in-app help overlay (`vmHelp`) and handled in `src/app/c
 - **Q-07** (`src/data/question.js`): a question from Diane Tremblay, the fictional unit head, about a 3.1% employment jump in NAICS 2361 · Ontario. `src/data/cellUnits.js` lists the units in that cell.
 - **Cells** (`src/data/cells.js`): published estimates keyed like `EMP|2361|ON` (variable | NAICS | province).
 - **Reason codes** (`src/data/reference.js`): DUPL, UNIT, IMPUT, CONF, PAYFQ, ACCEPT, OTHER.
-- **Assignment** (`src/data/reference.js`): Settings lists all 20 two-digit NAICS sectors (`SECTORS`, names in `INDUSTRIES`) and all 13 provinces and territories (`PROVINCE_ORDER`, east to west, names in `PROVINCES`). The flags only fall in six sectors (23, 31-33, 48-49, 56, 62, 72) and five provinces (ON, QC, BC, AB, NS); an assignment with none of them gives an empty queue that says "No flags in your industries and provinces" with a Show all link. The analyst starts assigned to 23 and 48-49 in NS and ON (`DEFAULT_ASSIGNMENT`), which puts FL-01, FL-06, FL-07, FL-11 and FL-12 in scope, and new queues open on that assignment.
+- **Industries and provinces** (`src/data/reference.js`): the queue dropdowns list all 20 two-digit NAICS sectors (`SECTORS`, names in `INDUSTRIES`) and all 13 provinces and territories (`PROVINCE_ORDER`, east to west, names in `PROVINCES`). The flags only fall in six sectors (23, 31-33, 48-49, 56, 62, 72) and five provinces (ON, QC, BC, AB, NS).
 - **Programs and files** (`src/data/programs.js`): BPS (the team edits it) and PD7 and LFS (view only), three reference periods, and bronze (as received), silver (in progress) and gold (validated) files.
 - **Audit trail** (`src/data/audit.js`): entries that exist when the demo starts. New commits are added in the app's state.
 
@@ -226,7 +227,7 @@ Text size follows the `--ts` scale (Settings: medium, large, extra large). The l
 Run this after every change, locally (`npm run dev`) or on the pull request's preview link:
 
 1. Sign in, then continue to Select files.
-2. Pick a first file and a second file, wait for the match message, check that "Open the queue on" shows My industries and provinces, and click Create queue. The queue shows 5 open flags and the "Your industries and provinces" strip; click Show all (13 open), then Only my industries and provinces.
+2. Pick a first file and a second file, wait for the match message, and click Create queue. The queue shows all 13 open flags. In "Show flags for", pick Industries 23 and Provinces ON: 3 flags (FL-01, FL-07, FL-11). Click Clear to see all 13 again.
 3. Open FL-01 and go through Find, Edit, Impact and Resolve with Enter, then commit. You should see "FL-01 resolved"; press Enter to go back to the queue, where FL-01 is resolved. Confirm Show hidden resolved flags is disabled, hide FL-01, then use the enabled control to show it again. Check that open flags do not show a Hide action.
 4. Return to Select files while the queue is in progress. Try resuming another in-progress dataset and confirm the switch warning appears; cancel it. Select a matching pair and click Create queue; confirm the same warning appears. Continue and confirm the in-memory changes remain available in the current session.
 5. Press A: the new audit entry is at the top.
@@ -280,8 +281,8 @@ Only Birat can merge to `main`. Conflicting requests go to Birat to decide.
 - **BPS:** Business Payrolls Survey, the survey part of SEPH.
 - **PD7:** payroll deduction remittances from the Canada Revenue Agency (administrative data).
 - **NAICS:** North American Industry Classification System (for example 2361 = residential building construction).
-- **Sector:** the two-digit NAICS level an analyst is assigned to (for example 23 = construction; 31-33, 44-45 and 48-49 span several codes). `sectorOf()` in `src/utils/cells.js`.
-- **Assignment, queue scope:** the sectors and provinces or territories an analyst covers (`state.assignment`), and whether the queue shows only those (`queueScope: 'mine'`) or everything (`'all'`).
+- **Sector:** the two-digit NAICS level the queue can be narrowed to (for example 23 = construction; 31-33, 44-45 and 48-49 span several codes). `sectorOf()` in `src/utils/cells.js`.
+- **Queue filter:** the industries (sectors) and provinces the queue is narrowed to (`state.queueFilter`, `{ sectors, provs }`); an empty list means all. It is a choice, not an assignment.
 - **NSA / SA:** not seasonally adjusted / seasonally adjusted.
 - **Freeze:** the five days before release when microdata is locked and only staged edits are allowed.
 - **Cut-in:** when staged edits are applied.

@@ -1,7 +1,6 @@
 /**
- * Reference lists: provinces and territories, NAICS industries, the 20 two-digit sectors and the analyst's default
- * assigned industries and provinces, period labels, filing frequencies and the
- * reason codes an analyst picks when changing a value. Every label has an en and fr version.
+ * Reference lists: provinces and territories, NAICS industries, the 20 two-digit sectors, period
+ * labels, filing frequencies and the reason codes an analyst picks when changing a value. Every label has an en and fr version.
  */
 
 export var PROVINCES = {
@@ -62,7 +61,7 @@ export var PROVINCES = {
     fr: 'Canada',
   },
 };
-// Provinces and territories an analyst can be assigned to, in the standard east-to-west order.
+// Provinces and territories the queue can be narrowed to, in the standard east-to-west order.
 export var PROVINCE_ORDER = [
   'NL',
   'PE',
@@ -188,7 +187,7 @@ export var INDUSTRIES = {
     fr: 'Ensemble des industries',
   },
 };
-// The 20 two-digit NAICS sectors an analyst can be assigned to, in NAICS order (keys of INDUSTRIES).
+// The 20 two-digit NAICS sectors the queue can be narrowed to, in NAICS order (keys of INDUSTRIES).
 // The synthetic flags only fall in 23, 31-33, 48-49, 56, 62 and 72.
 export var SECTORS = [
   '11',
@@ -212,11 +211,6 @@ export var SECTORS = [
   '81',
   '91',
 ];
-// The analyst's assigned sectors and provinces when the demo starts. Changed in Settings.
-export var DEFAULT_ASSIGNMENT = {
-  sectors: ['23', '48-49'],
-  provs: ['NS', 'ON'],
-};
 export var PERIOD_LABELS = {
   '2025-08': {
     en: 'Aug 2025',

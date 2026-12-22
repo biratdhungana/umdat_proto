@@ -2616,7 +2616,7 @@ button.qq:hover {
 .queue-view-head {
   flex: none;
 }
-/* Queue scope: the analyst's assigned industries and provinces, or all of them. */
+/* Queue: the Industries and Provinces pickers above the flag list. */
 .queue-scope {
   background: var(--card2);
   color: var(--mute);
@@ -2625,25 +2625,18 @@ button.qq:hover {
   flex: none;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 9px;
+  gap: 6px 8px;
   margin: -6px 0 14px;
-  padding: 8px 11px;
+  padding: 6px 8px 6px 12px;
   display: flex;
 }
-.queue-scope.mine {
-  background: var(--accBg);
-  color: var(--accTx);
-}
-.queue-scope-value {
-  color: var(--tx);
-  font-weight: 600;
-}
-.app .queue-scope button {
+.app .queue-scope-clear {
   color: var(--acc);
   margin-left: auto;
+  padding: 4px 6px;
   font-weight: 700;
 }
-.app .queue-scope button:hover {
+.app .queue-scope-clear:hover {
   text-decoration: underline;
 }
 .app .queue-empty-all {
@@ -3073,74 +3066,6 @@ button.qq:hover {
   box-shadow:
     var(--shadow),
     0 0 0 1px var(--line);
-  font-weight: 600;
-}
-/* Settings: a full-width row with a grid of checkboxes (assigned sectors and provinces). */
-.srow.swide {
-  flex-wrap: wrap;
-  align-items: flex-start;
-  row-gap: 12px;
-}
-.app .srow.swide .sall {
-  color: var(--acc);
-  font-size: calc(13px * var(--ts, 1));
-  flex: none;
-  font-weight: 600;
-}
-.app .srow.swide .sall:not(:disabled):hover {
-  text-decoration: underline;
-}
-.app .srow.swide .sall:disabled {
-  color: var(--faint);
-  cursor: default;
-}
-.sgrid {
-  flex-basis: 100%;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
-  gap: 6px;
-  display: grid;
-}
-.app .sgrid button {
-  border: 1px solid var(--line);
-  color: var(--mute);
-  font-size: calc(12.5px * var(--ts, 1));
-  text-align: left;
-  border-radius: 8px;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 7px 10px;
-  line-height: 1.35;
-  display: flex;
-}
-.app .sgrid button:hover {
-  border-color: var(--line2);
-}
-.app .sgrid button.on {
-  border-color: var(--acc);
-  background: var(--accBg);
-  color: var(--accTx);
-}
-.app .sgrid button:disabled {
-  cursor: default;
-}
-.schk {
-  border: 1.5px solid currentColor;
-  border-radius: 3px;
-  flex: none;
-  width: 12px;
-  height: 12px;
-  margin-top: 2px;
-}
-.app .sgrid button.on .schk {
-  background: currentColor;
-}
-.scode {
-  color: var(--tx);
-  flex: none;
-  min-width: 38px;
-  font-weight: 600;
-}
-.app .sgrid button.on .sname {
   font-weight: 600;
 }
 .app .stg {
@@ -4870,24 +4795,79 @@ button.qq:hover {
   margin: 0 0 10px;
   line-height: 1.45;
 }
-/* Select files: open the new queue on the analyst's industries and provinces, or on all. */
+/* Select files: optional Industries and Provinces pickers for the new queue. */
 .queue-scope-pick {
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 14px;
+  gap: 8px 10px;
   margin-top: 16px;
   display: flex;
 }
 .queue-scope-pick .pick-label {
-  margin: 0;
+  margin: 0 4px 0 0;
 }
 .queue-scope-pick .match-hint {
   flex-basis: 100%;
   margin: 0;
 }
-.queue-scope-pick .match-hint .mono {
-  color: var(--tx);
+/* MultiPick: a dropdown of checkboxes, built on the toolbar's .tp button and .menu list. */
+.app .mpick-btn {
+  box-shadow: inset 0 0 0 1px var(--line);
+  padding: 0 12px 0 14px;
+}
+.app .mpick-btn.act {
+  box-shadow: none;
+}
+.mpick-label {
+  color: var(--mute);
+}
+.mpick-btn.act .mpick-label {
+  color: inherit;
+}
+.mpick-value {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-weight: 600;
+}
+.mpick-caret {
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 2px;
+  transform: rotate(45deg);
+}
+.mpick-menu {
+  width: max-content;
+  min-width: 300px;
+  max-width: min(440px, 90vw);
+  max-height: min(380px, 60vh);
+  left: 0;
+  right: auto;
+  overflow-y: auto;
+}
+.mbox {
+  border: 1.5px solid var(--line2);
+  border-radius: 3px;
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+.mi.cur .mbox {
+  background: var(--acc);
+  border-color: var(--acc);
+  box-shadow: inset 0 0 0 2px var(--card);
+}
+.mpick-code {
+  color: var(--tx);
+  flex: none;
+  min-width: 40px;
+  font-weight: 600;
+}
+.mpick-name {
+  font-size: calc(13px * var(--ts, 1));
+  line-height: 1.35;
 }
 .access-list {
   flex-direction: column;

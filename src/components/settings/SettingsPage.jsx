@@ -1,59 +1,12 @@
 /**
- * Settings page: Profile, My industries and provinces (the saved queue scope), Display
- * (language, theme, text size, row density) and Keyboard.
+ * Settings page: Profile, Display (language, theme, text size, row density) and Keyboard.
  */
 import * as React from 'react';
 import { Avatar } from '../Avatar.jsx';
 import { Kbd } from '../Kbd.jsx';
 import { ChoiceGroup, PairChoice, SettingsRow, Toggle } from './controls.jsx';
-import { INDUSTRIES, PROVINCES, PROVINCE_ORDER, SECTORS } from '../../data/reference.js';
 import { SETTINGS_STRINGS } from '../../i18n/settingsStrings.js';
 
-// A full-width settings row with a grid of checkboxes, one per option, and a Select all link.
-// The last option that is on can't be turned off, so an assignment is never empty.
-function CheckGridRow({ title, desc, allLabel, options, value, onChange }) {
-  let order = options.map((o) => o.v);
-  return (
-    <div className="srow swide">
-      <div className="srl">
-        <div className="srt">{title}</div>
-        <div className="srd">{desc}</div>
-      </div>
-      <button
-        className="sall"
-        disabled={value.length === order.length}
-        onClick={() => onChange(order)}
-      >
-        {allLabel}
-      </button>
-      <div className="sgrid" role="group" aria-label={title}>
-        {options.map((item) => {
-          let on = value.includes(item.v);
-          return (
-            <button
-              key={item.v}
-              className={on ? 'on' : ''}
-              role="checkbox"
-              aria-checked={on}
-              disabled={on && value.length === 1}
-              onClick={() =>
-                onChange(
-                  on
-                    ? value.filter((v) => v !== item.v)
-                    : order.filter((v) => v === item.v || value.includes(v)),
-                )
-              }
-            >
-              <span className="schk" aria-hidden="true" />
-              <span className="mono scode">{item.v}</span>
-              <span className="sname">{item.l}</span>
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
 export function SettingsPage({
   lang,
   dark,
@@ -65,10 +18,6 @@ export function SettingsPage({
   onBack,
   textSize,
   onTextSize,
-  assignment,
-  onAssignment,
-  scopeDefault,
-  onScopeDefault,
 }) {
   let t = SETTINGS_STRINGS[lang];
   let [prefs, setPrefs] = React.useState({
@@ -81,7 +30,7 @@ export function SettingsPage({
       ...n,
       [e]: t,
     }));
-  let sectionIds = ['set-profile', 'set-scope', 'set-display', 'set-keys'];
+  let sectionIds = ['set-profile', 'set-display', 'set-keys'];
   let goToSection = (e) => {
     setSection(e);
     let t = document.getElementById(sectionIds[e]);
@@ -169,49 +118,6 @@ export function SettingsPage({
           </div>
           <div className="card scard" id={sectionIds[1]}>
             <div className="ch">
-              <h2>{t.scope}</h2>
-            </div>
-            <p className="ssub">{t.scopeSub}</p>
-            <CheckGridRow
-              title={t.sectors}
-              desc={t.sectorsD}
-              allLabel={t.selectAll}
-              value={assignment.sectors}
-              options={SECTORS.map((item) => ({
-                v: item,
-                l: INDUSTRIES[item][lang],
-              }))}
-              onChange={(sectors) => onAssignment({ ...assignment, sectors })}
-            />
-            <CheckGridRow
-              title={t.provs}
-              desc={t.provsD}
-              allLabel={t.selectAll}
-              value={assignment.provs}
-              options={PROVINCE_ORDER.map((item) => ({
-                v: item,
-                l: PROVINCES[item][lang],
-              }))}
-              onChange={(provs) => onAssignment({ ...assignment, provs })}
-            />
-            <SettingsRow t={t.scopeDefault} d={t.scopeDefaultD}>
-              <PairChoice
-                label={t.scopeDefault}
-                value={scopeDefault}
-                a={{
-                  v: 'mine',
-                  l: t.scopeMine,
-                }}
-                b={{
-                  v: 'all',
-                  l: t.scopeAll,
-                }}
-                onPick={onScopeDefault}
-              />
-            </SettingsRow>
-          </div>
-          <div className="card scard" id={sectionIds[2]}>
-            <div className="ch">
               <h2>{t.display}</h2>
             </div>
             <p className="ssub">{t.displaySub}</p>
@@ -272,7 +178,7 @@ export function SettingsPage({
               />
             </SettingsRow>
           </div>
-          <div className="card scard" id={sectionIds[3]}>
+          <div className="card scard" id={sectionIds[2]}>
             <div className="ch">
               <h2>{t.keys}</h2>
             </div>

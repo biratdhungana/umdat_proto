@@ -1,9 +1,9 @@
 /**
- * Queue step: flags and the unit head's question, the scope strip (assigned industries and
- * provinces, or all), filters, selection, resolved flag hiding, priority-guide links and the
- * side panels.
+ * Queue step: flags and the unit head's question, the Industries and Provinces pickers, filters,
+ * selection, resolved flag hiding, priority-guide links and the side panels.
  */
 import { Dot, Kbd } from '../../components/Kbd.jsx';
+import { MultiPick } from '../../components/MultiPick.jsx';
 import { ScrollArea } from '../../components/ScrollArea.jsx';
 
 export function renderQueue(app, { t, q, tb }) {
@@ -59,14 +59,15 @@ export function renderQueue(app, { t, q, tb }) {
               <h2>{q.title}</h2>
               <span className="sub">{q.sub}</span>
             </div>
-            <div className={'queue-scope' + (q.scope.mine ? ' mine' : '')}>
-              <span className="queue-scope-label">{q.scope.label}</span>
-              {q.scope.value && (
-                <span className="queue-scope-value mono" title={q.scope.tip}>
-                  {q.scope.value}
-                </span>
+            <div className={'queue-scope' + (q.area.narrowed ? ' on' : '')}>
+              <span className="queue-scope-label">{q.area.label}</span>
+              <MultiPick {...q.area.sectors} />
+              <MultiPick {...q.area.provs} />
+              {q.area.narrowed && (
+                <button className="queue-scope-clear" onClick={q.area.showAll}>
+                  {q.area.clear}
+                </button>
               )}
-              <button onClick={q.scope.go}>{q.scope.btn}</button>
             </div>
             <ScrollArea
               className="ftab"
@@ -161,7 +162,7 @@ export function renderQueue(app, { t, q, tb }) {
                   </span>
                   <span>{q.emptyText}</span>
                   {q.emptyShowAll && (
-                    <button className="queue-empty-all" onClick={q.scope.go}>
+                    <button className="queue-empty-all" onClick={q.area.showAll}>
                       {q.emptyShowAll}
                       <span aria-hidden="true">→</span>
                     </button>

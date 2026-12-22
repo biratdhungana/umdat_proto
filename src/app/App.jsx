@@ -187,18 +187,6 @@ export class App extends AppController {
                 textSize: e,
               })
             }
-            assignment={vm.state.assignment}
-            onAssignment={(e) =>
-              this.setState({
-                assignment: e,
-              })
-            }
-            scopeDefault={vm.state.scopeDefault}
-            onScopeDefault={(e) =>
-              this.setState({
-                scopeDefault: e,
-              })
-            }
             onLang={() => this.toggleLang()}
             onDark={() => this.toggleDark()}
             onBack={() =>

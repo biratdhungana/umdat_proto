@@ -17,7 +17,6 @@ import { findViewModelMethods } from './controller/viewModelFind.js';
 import { queueViewModelMethods } from './controller/viewModelQueue.js';
 import { stepViewModelMethods } from './controller/viewModelSteps.js';
 import { AUDIT_SEED } from '../data/audit.js';
-import { DEFAULT_ASSIGNMENT } from '../data/reference.js';
 import { STRINGS } from '../i18n/strings.js';
 
 export class AppController extends React.Component {
@@ -35,10 +34,6 @@ export class AppController extends React.Component {
     };
     this.state = Object.assign(this.initState('en', false), {
       textSize: 'm',
-      // Saved in Settings and kept through Start over: the analyst's assigned industries and
-      // provinces, and whether new queues open on them ('mine') or on everything ('all').
-      assignment: DEFAULT_ASSIGNMENT,
-      scopeDefault: 'mine',
     });
     this.stepAt = 0;
   }
@@ -60,7 +55,11 @@ export class AppController extends React.Component {
       noChangeReview: false,
       noChangeCommitted: null,
       queueView: 'flags',
-      queueScope: 'all',
+      // Industries (two-digit sectors) and provinces the queue is narrowed to. Empty means all.
+      queueFilter: {
+        sectors: [],
+        provs: [],
+      },
       selectedIds: [],
       queueSelectionError: false,
       hiddenResolved: {},

@@ -1,12 +1,12 @@
 /**
- * AppController methods: queue items, status and selection; the queue's scope (assigned
- * industries and provinces, or all); opening and hiding rows; the priority guide; and linking an
+ * AppController methods: queue items, status and selection; narrowing the queue to chosen
+ * industries and provinces; opening and hiding rows; the priority guide; and linking an
  * edit to the unit head's question.
  */
 import { CELLS } from '../../data/cells.js';
 import { FLAGS, FLAG_BY_ID } from '../../data/flags.js';
 import { QUESTION } from '../../data/question.js';
-import { STRINGS } from '../../i18n/strings.js';
+import { INDUSTRIES, PROVINCES, PROVINCE_ORDER, SECTORS } from '../../data/reference.js';
 import { cellWeight, sectorOf, valueDelta } from '../../utils/cells.js';
 
 export const queueMethods = {
@@ -73,27 +73,45 @@ export const queueMethods = {
         ? 'prog'
         : 'open';
   },
-  // Is the flag in the analyst's assigned industries and provinces? Always true when the queue is
-  // open on all industries and provinces.
+  // Is the flag in the industries and provinces the queue is narrowed to? An empty list means
+  // every industry (or every province).
   inScope(flag, state) {
-    var a = state.assignment;
+    var qf = state.queueFilter;
     return (
-      state.queueScope !== 'mine' ||
-      (a.sectors.indexOf(sectorOf(flag.naics)) >= 0 && a.provs.indexOf(flag.prov) >= 0)
+      (!qf.sectors.length || qf.sectors.indexOf(sectorOf(flag.naics)) >= 0) &&
+      (!qf.provs.length || qf.provs.indexOf(flag.prov) >= 0)
     );
   },
-  setQueueScope(scope) {
-    var t = STRINGS[this.state.lang];
-    this.set(
-      {
-        queueScope: scope,
+  // Narrow the queue. Selected flags that drop out of it are unselected.
+  setQueueFilter(queueFilter) {
+    var self = this;
+    this.setState(function (state) {
+      var next = Object.assign({}, state, { queueFilter: queueFilter });
+      return {
+        queueFilter: queueFilter,
         qIdx: 0,
-        selectedIds: [],
         queueSelectionError: false,
-      },
-      'root',
-    );
-    this.toast(scope === 'mine' ? t.tScopeMine : t.tScopeAll);
+        selectedIds: state.selectedIds.filter(function (id) {
+          var flag = FLAG_BY_ID[id];
+          return !flag || self.inScope(flag, next);
+        }),
+      };
+    });
+  },
+  // Choices for the Industries and Provinces pickers, each with how many flags it holds.
+  areaOptions(kind, lang) {
+    var codes = kind === 'sectors' ? SECTORS : PROVINCE_ORDER;
+    return codes.map(function (code) {
+      return {
+        v: code,
+        l: (kind === 'sectors' ? INDUSTRIES : PROVINCES)[code][lang],
+        n: String(
+          FLAGS.filter(function (flag) {
+            return (kind === 'sectors' ? sectorOf(flag.naics) : flag.prov) === code;
+          }).length,
+        ),
+      };
+    });
   },
   queueItems(state) {
     var self = this;

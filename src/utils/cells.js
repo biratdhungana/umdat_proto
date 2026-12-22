@@ -1,10 +1,9 @@
 /**
  * Helpers for Industry × Geography cell keys ("EMP|2361|ON"): parsing, labels, and how much a
- * unit-level change moves a cell. Also the two-digit sector of an industry and the label for an
- * analyst's assigned industries and provinces.
+ * unit-level change moves a cell, and the two-digit sector of an industry.
  */
 import { CELLS } from '../data/cells.js';
-import { INDUSTRIES, PROVINCES, PROVINCE_ORDER, SECTORS } from '../data/reference.js';
+import { INDUSTRIES, PROVINCES } from '../data/reference.js';
 import { STRINGS } from '../i18n/strings.js';
 import { isNum } from './format.js';
 
@@ -48,28 +47,4 @@ export function sectorOf(naics) {
       : two === '48' || two === '49'
         ? '48-49'
         : two;
-}
-// Short and full labels for an assignment: "23, 48-49 · NS, ON" and the sector and province names.
-// Every sector reads "All industries" and every province and territory reads "Canada".
-export function assignmentLabel(assignment, lang) {
-  var allSectors = assignment.sectors.length === SECTORS.length;
-  var allProvs = assignment.provs.length === PROVINCE_ORDER.length;
-  return {
-    short:
-      (allSectors ? INDUSTRIES.ALL[lang] : assignment.sectors.join(', ')) +
-      ' · ' +
-      (allProvs ? PROVINCES.CA[lang] : assignment.provs.join(', ')),
-    full:
-      assignment.sectors
-        .map(function (sector) {
-          return sector + ' ' + INDUSTRIES[sector][lang];
-        })
-        .join(', ') +
-      ' · ' +
-      assignment.provs
-        .map(function (prov) {
-          return PROVINCES[prov][lang];
-        })
-        .join(', '),
-  };
 }
