@@ -1,11 +1,13 @@
 /**
- * AppController methods: queue items, status and selection; opening and hiding rows; the
- * priority guide; and linking an edit to the unit head's question.
+ * AppController methods: queue items, status and selection; narrowing the queue to chosen
+ * industries and provinces; opening and hiding rows; the priority guide; and linking an
+ * edit to the unit head's question.
  */
 import { CELLS } from '../../data/cells.js';
 import { FLAGS, FLAG_BY_ID } from '../../data/flags.js';
 import { QUESTION } from '../../data/question.js';
-import { cellWeight, valueDelta } from '../../utils/cells.js';
+import { INDUSTRIES, PROVINCES, PROVINCE_ORDER, SECTORS } from '../../data/reference.js';
+import { cellWeight, sectorOf, valueDelta } from '../../utils/cells.js';
 
 export const queueMethods = {
   // A priority label in the queue was clicked: bring "Why records are prioritized" into view
@@ -71,10 +73,51 @@ export const queueMethods = {
         ? 'prog'
         : 'open';
   },
+  // Is the flag in the industries and provinces the queue is narrowed to? An empty list means
+  // every industry (or every province).
+  inScope(flag, state) {
+    var qf = state.queueFilter;
+    return (
+      (!qf.sectors.length || qf.sectors.indexOf(sectorOf(flag.naics)) >= 0) &&
+      (!qf.provs.length || qf.provs.indexOf(flag.prov) >= 0)
+    );
+  },
+  // Narrow the queue. Selected flags that drop out of it are unselected.
+  setQueueFilter(queueFilter) {
+    var self = this;
+    this.setState(function (state) {
+      var next = Object.assign({}, state, { queueFilter: queueFilter });
+      return {
+        queueFilter: queueFilter,
+        qIdx: 0,
+        queueSelectionError: false,
+        selectedIds: state.selectedIds.filter(function (id) {
+          var flag = FLAG_BY_ID[id];
+          return !flag || self.inScope(flag, next);
+        }),
+      };
+    });
+  },
+  // Choices for the Industries and Provinces pickers, each with how many flags it holds.
+  areaOptions(kind, lang) {
+    var codes = kind === 'sectors' ? SECTORS : PROVINCE_ORDER;
+    return codes.map(function (code) {
+      return {
+        v: code,
+        l: (kind === 'sectors' ? INDUSTRIES : PROVINCES)[code][lang],
+        n: String(
+          FLAGS.filter(function (flag) {
+            return (kind === 'sectors' ? sectorOf(flag.naics) : flag.prov) === code;
+          }).length,
+        ),
+      };
+    });
+  },
   queueItems(state) {
     var self = this;
     var n = FLAGS.filter(function (flag) {
       return (
+        self.inScope(flag, state) &&
         (state.showHiddenResolved || !state.hiddenResolved[flag.id]) &&
         (state.filter === 'all'
           ? true

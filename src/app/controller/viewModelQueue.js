@@ -16,8 +16,23 @@ export const queueViewModelMethods = {
     var c = state.noFlags
       ? 0
       : FLAGS.filter(function (flag) {
-          return !state.resolved[flag.id];
+          return !state.resolved[flag.id] && self.inScope(flag, state);
         }).length;
+    var qf = state.queueFilter;
+    var narrowed = qf.sectors.length > 0 || qf.provs.length > 0;
+    // No flag at all is in the chosen industries and provinces (not just hidden by the filter).
+    var areaEmpty =
+      narrowed &&
+      !state.noFlags &&
+      !FLAGS.some(function (flag) {
+        return self.inScope(flag, state);
+      });
+    var showAll = i(function () {
+      self.setQueueFilter({
+        sectors: [],
+        provs: [],
+      });
+    });
     var l = [];
     o.forEach(function (item, index) {
       if (item.kind === 'flag') {
@@ -125,9 +140,36 @@ export const queueViewModelMethods = {
       title: fill(t.flagsTitle, String(c)),
       sub: t.flagsSub,
       rows: l,
+      area: {
+        narrowed: narrowed,
+        label: t.areaLabel,
+        sectors: {
+          label: t.areaSectors,
+          allLabel: t.areaAllSectors,
+          manyLabel: t.areaMany,
+          value: qf.sectors,
+          options: this.areaOptions('sectors', lang),
+          onChange: function (sectors) {
+            self.setQueueFilter(Object.assign({}, qf, { sectors: sectors }));
+          },
+        },
+        provs: {
+          label: t.areaProvs,
+          allLabel: t.areaAllProvs,
+          manyLabel: t.areaMany,
+          value: qf.provs,
+          options: this.areaOptions('provs', lang),
+          onChange: function (provs) {
+            self.setQueueFilter(Object.assign({}, qf, { provs: provs }));
+          },
+        },
+        clear: t.areaClear,
+        showAll: showAll,
+      },
       mergedRows: u,
       empty: !l.length,
-      emptyText: state.noFlags ? t.noFlagsEmpty : t.noMatch,
+      emptyText: state.noFlags ? t.noFlagsEmpty : areaEmpty ? t.areaEmpty : t.noMatch,
+      emptyShowAll: areaEmpty ? t.areaShowAll : '',
       more: t.more,
       view: state.queueView,
       hiddenResolvedCount: Object.keys(state.hiddenResolved).filter(function (id) {

@@ -8,6 +8,9 @@ export function renderSelectFiles(app, { vm, resume }) {
     <SelectFilesScreen
       lang={vm.state.lang}
       state={vm.state}
+      queueFilter={vm.state.queueFilter}
+      sectorOptions={app.areaOptions('sectors', vm.state.lang)}
+      provOptions={app.areaOptions('provs', vm.state.lang)}
       onFirst={(e) =>
         app.setState({
           selectFirst: e,
@@ -58,9 +61,11 @@ export function renderSelectFiles(app, { vm, resume }) {
               };
         })
       }
-      onOpen={() =>
+      onOpen={(queueFilter) =>
         app.setState({
           datasetReady: true,
+          queueFilter,
+          qIdx: 0,
           activeMerge: null,
           noFlags: false,
           selectedIds: [],

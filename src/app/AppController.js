@@ -55,6 +55,11 @@ export class AppController extends React.Component {
       noChangeReview: false,
       noChangeCommitted: null,
       queueView: 'flags',
+      // Industries (two-digit sectors) and provinces the queue is narrowed to. Empty means all.
+      queueFilter: {
+        sectors: [],
+        provs: [],
+      },
       selectedIds: [],
       queueSelectionError: false,
       hiddenResolved: {},

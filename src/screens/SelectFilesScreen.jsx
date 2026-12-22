@@ -1,6 +1,6 @@
 /**
- * Select files screen: pair two compatible files to create a validation queue, or resume,
- * exit or delete work in progress.
+ * Select files screen: pair two compatible files to create a validation queue, optionally narrow
+ * it to chosen industries and provinces, or resume, exit or delete work in progress.
  */
 import * as React from 'react';
 import { Kbd } from '../components/Kbd.jsx';
@@ -15,6 +15,7 @@ import {
   PROGRAMS,
 } from '../data/programs.js';
 import { SELECT_STRINGS } from '../i18n/selectStrings.js';
+import { MultiPick } from '../components/MultiPick.jsx';
 
 export function FileChoice({ item, selected, onPick, name, title, code, tag }) {
   return (
@@ -99,8 +100,12 @@ export function SelectFilesScreen({
   onDelete,
   resumeStage,
   onResumeActivity,
+  queueFilter,
+  sectorOptions,
+  provOptions,
 }) {
   let t2 = SELECT_STRINGS[lang];
+  let [area, setArea] = React.useState(queueFilter);
   let [sortBy, setSortBy] = React.useState('opened');
   let [sortMenuOpen, setSortMenuOpen] = React.useState(false);
   let [checked, setChecked] = React.useState([]);
@@ -295,7 +300,7 @@ export function SelectFilesScreen({
     if (resumeStage) {
       setSwitchTarget({ newQueue: true });
     } else {
-      onOpen();
+      onOpen(area);
     }
   };
   return (
@@ -441,6 +446,28 @@ export function SelectFilesScreen({
                 <span className="result-icon" aria-hidden="true" />
               )}
               <span>{compatMessage()}</span>
+            </div>
+          )}
+          {firstFile && secondFile && (
+            <div className="queue-scope-pick">
+              <span className="pick-label">{t2.areaLabel}</span>
+              <MultiPick
+                label={t2.areaSectors}
+                allLabel={t2.areaAllSectors}
+                manyLabel={t2.areaMany}
+                value={area.sectors}
+                options={sectorOptions}
+                onChange={(sectors) => setArea({ ...area, sectors })}
+              />
+              <MultiPick
+                label={t2.areaProvs}
+                allLabel={t2.areaAllProvs}
+                manyLabel={t2.areaMany}
+                value={area.provs}
+                options={provOptions}
+                onChange={(provs) => setArea({ ...area, provs })}
+              />
+              <p className="match-hint">{t2.areaHint}</p>
             </div>
           )}
           <div className="select-actions">
@@ -693,7 +720,7 @@ export function SelectFilesScreen({
                   setSwitchTarget(null);
                   if (e) {
                     if (e.newQueue) {
-                      onOpen();
+                      onOpen(area);
                     } else {
                       onResume(e);
                     }
