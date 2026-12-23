@@ -1,6 +1,6 @@
 # UMDAT prototype: context for AI tools
 
-Read this whole file before you change anything. It explains what the prototype is, how the code is organised, where to make each kind of change, and the rules every change must follow. If your change makes anything in this file out of date, update it in the same pull request (section 12).
+This is the reference for the prototype: what it is, how the code is organised, where to make each kind of change, and the rules every change must follow. Read section 2 before you change anything, then the sections your change touches. If your change makes anything in this file out of date, update it in the same pull request (section 12).
 
 ## 1. What this is
 
@@ -23,7 +23,7 @@ The prototype shows one workspace where an analyst can work through validation f
 6. **No new libraries, outside scripts, fonts, trackers or CDN links** unless Birat approves. Government networks block many outside resources, and the prototype has to load reliably at Statistics Canada.
 7. **No generative AI features in v1.** This is a deliberate product decision (section 9).
 8. **Keep the Canada.ca look.** Reuse the existing CSS variables and classes in `src/styles/app.css` instead of adding new colours or fonts.
-9. **Check your work.** Run `npm run build` if you can, and walk through the smoke test (section 11). If you can't run it, the pull request builds a preview link for you to check.
+9. **Check your work.** Run `bash scripts/check.sh` if you can, and walk through the smoke-test steps your change affects (section 11). If you can't run it, the pull request runs the same checks and builds a preview link.
 10. **Leave the documentation accurate.** Before you finish, check this file and the other documentation (section 12) against your change. Update anything that is now wrong or missing, such as new or renamed files, screens, shortcuts, data, decisions or smoke-test steps. The next person's AI tool will trust what it reads here.
 
 ## 3. Tech stack
@@ -63,13 +63,15 @@ App (extends AppController)
 ### File map
 
 ```
-context.md                     this file: everything an AI tool needs; keep it accurate
-AGENTS.md, CLAUDE.md,          point AI tools to this file (keep the four identical)
+context.md                     this file: the reference for people and AI tools; keep it accurate
+AGENTS.md, CLAUDE.md,          short rules that AI tools load by themselves (keep the four identical)
 GEMINI.md, .github/copilot-instructions.md
 README.md                      overview for people
 CONTRIBUTING.md                how to make a change (for non-coders)
 .github/workflows/             preview link for every pull request; deploy main to GitHub Pages
 .github/pull_request_template.md  checklist shown on every pull request
+scripts/check.sh               the checks every pull request must pass (check-i18n.mjs compares en and fr)
+.claude/                       Claude Code setup: blocked commands, the check when it finishes, verify skill
 index.html                     page shell (title, fonts, #root); not the built site
 src/main.jsx                   loads the CSS and mounts <App />
 src/app/
@@ -170,12 +172,12 @@ Also available from anywhere: the **audit trail** drawer (A), **Jump to record**
 
 ## 7. Keyboard shortcuts
 
-These are listed in the in-app help overlay (`vmHelp`) and handled in `src/app/controller/keyboard.js`. Keep all three places in sync.
+These are listed in the in-app help overlay (`vmHelp`) and handled in `src/app/controller/keyboard.js`. Keep those two, the footer hints (`footKeys`) and this table in sync. In the queue, Home and End jump to the first and last item, ← → move between the flags and the question, and Space selects a flag.
 
 | Keys | Action |
 |---|---|
 | 1 – 6 | Go to a step |
-| ↑ ↓ | Move up or down |
+| ↑ ↓ (or J K) | Move up or down |
 | Enter | Open, or go to the next step |
 | Esc | Back one step |
 | C | Close the record without saving its draft |
@@ -234,7 +236,7 @@ Text size follows the `--ts` scale (Settings: medium, large, extra large). The l
 
 ## 11. Smoke test (about two minutes)
 
-Run this after every change, locally (`npm run dev`) or on the pull request's preview link:
+Do the steps your change affects, locally (`npm run dev`) or on the pull request's preview link. Do all of them when you change the workflow, navigation or shared state:
 
 1. Sign in, then continue to Select files.
 2. Pick a first file and a second file, wait for the match message, and click Create queue. The queue shows all 13 open flags. In "Show flags for", pick Industries 23 and Provinces ON: 3 flags (FL-01, FL-07, FL-11). Click Clear to see all 13 again.
@@ -270,9 +272,9 @@ How to update:
 - Describe the prototype as it now is. Don't add dates, "changed by" notes or a change log here. The history is the list of merged pull requests and their Trello cards.
 - Keep the same plain style: short sentences, file paths in backticks.
 - If nothing in the documentation needs to change (for example a wording tweak or a colour fix), that's fine. Say so in the pull request checklist.
-- If you notice something here that was already wrong, fix it in the same pull request and mention it in the description.
+- If you notice something here that was already wrong and your change didn't cause it, list it in the pull request description instead of fixing it.
 
-The documentation files are `context.md`, `README.md`, `CONTRIBUTING.md`, the four AI pointer files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, which stay identical), `.github/pull_request_template.md`, and the comment at the top of each source file.
+The documentation files are `context.md`, `README.md`, `CONTRIBUTING.md`, the four AI instruction files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, which stay identical), `.github/pull_request_template.md`, and the comment at the top of each source file.
 
 ## 13. How changes get made (team workflow)
 

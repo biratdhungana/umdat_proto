@@ -11,7 +11,7 @@
 - [ ] I only changed what the card asked for
 - [ ] Any new or changed text is in both English and French (French is machine-drafted)
 - [ ] Keyboard shortcuts still work (and the help overlay is updated if I changed one)
-- [ ] I ran the smoke test in context.md on the preview (or locally)
+- [ ] I ran the smoke-test steps my change affects (context.md section 11) on the preview (or locally)
 - [ ] context.md and any other documentation match this change (see its section 12), or nothing in them needed to change
 - [ ] No real data, real names or participant details were added
 - [ ] No new libraries, outside scripts, fonts or links were added

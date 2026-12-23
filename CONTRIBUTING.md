@@ -17,7 +17,7 @@ One card = one branch = one pull request. Small changes are easier to check and 
 1. Create a free GitHub account and send Birat your username. Accept the invitation email to join the repository.
 2. Choose how you'll work.
 
-**Option A: an AI coding tool that works inside the project.** Tools such as Claude Code, Cursor, GitHub Copilot in VS Code or OpenAI Codex can open the repository, read `context.md` automatically, and create branches, commits and pull requests for you. You'll also need:
+**Option A: an AI coding tool that works inside the project.** Tools such as Claude Code, Cursor, GitHub Copilot in VS Code or OpenAI Codex can open the repository, load its rules automatically (from `CLAUDE.md`, `AGENTS.md` or a similar file), and create branches, commits and pull requests for you. You'll also need:
 - [GitHub Desktop](https://desktop.github.com/) to download ("clone") the repository, unless your tool does that itself.
 - Node.js 20.19 or newer, only if you want to preview changes on your own computer with `npm run dev`. The preview link on your pull request works without it.
 
@@ -35,8 +35,8 @@ Name it after the change, for example `select-files-wording`. In GitHub Desktop:
 Copy this prompt and fill in the blanks:
 
 ```
-You are editing the UMDAT prototype. Before changing anything, read context.md
-in this repository and follow its rules.
+You are editing the UMDAT prototype. Before changing anything, read section 2
+of context.md (the rules) and the sections this change touches.
 
 Trello card: ___  (title or link)
 Screen / step: ___
@@ -65,7 +65,7 @@ If you're using a chat AI (Option B), paste the updated parts of `context.md` ba
 - With Node.js: run `npm run dev` and open http://localhost:5173.
 - Without it: open the pull request (step 5) and wait for the preview link.
 
-Walk through the smoke test in `context.md` (section 11), plus the screen you changed in French (Shift L) and dark mode (Shift D).
+Walk through the steps of the smoke test in `context.md` (section 11) that your change affects, plus the screen you changed in French (Shift L) and dark mode (Shift D).
 
 Then read the parts of `context.md` that cover the area you changed (for example the screens list or the shortcuts table) and check that they describe the new behaviour.
 
@@ -81,7 +81,7 @@ Birat reviews every pull request. If he asks for changes, make them on the same 
 
 - **"This branch is out of date with the base branch":** click **Update branch** on the pull request, or ask your AI tool to update the branch from `main`.
 - **Merge conflicts:** someone else changed the same lines. Ask your AI tool to resolve them using the latest `main`, or ask Birat. Never resolve a conflict by deleting the other person's work.
-- **The build failed (red ✕ on the pull request):** open **Details**, copy the error into your AI tool and ask it to fix the problem.
+- **The build or a check failed (red ✕ on the pull request):** open **Details**, copy the error into your AI tool and ask it to fix the problem.
 - **No preview comment:** check the **Checks** tab. The preview is only built after the build succeeds.
 
 ## Please don't
