@@ -162,6 +162,8 @@ To find where something on screen comes from, search the code for its English te
 7. **Impact** (`views/ImpactView.jsx`): what the change does to the cell and every parent cell.
 8. **Resolve** (`views/ResolveView.jsx`): review, link the change to Q-07 if relevant, and commit. Committing writes an audit entry and shows a "resolved" confirmation with a Back to queue button (Enter). "Reviewed, no change" is a variant for flags that need no correction.
 
+The header shows the brand, freeze day, clock, language and theme switches, and profile menu. It has no storage status label.
+
 On Find, Edit and Impact the main button (Choose a fix, Preview impact, Continue) sits at the bottom right of the page, under a divider line, like Create queue on Select files and Open on the Queue. On the other steps it stays at the right end of the toolbar. Enter works the same either way.
 
 Also available from anywhere: the **audit trail** drawer (A), **Jump to record** (Ctrl K or ⌘ K), **keyboard help** (?), **Settings** (profile menu), **Start over** (Ctrl Q), English/French and light/dark.

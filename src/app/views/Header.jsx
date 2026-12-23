@@ -28,7 +28,6 @@ export function renderHeader(app, { t, vm, hd, tb }) {
         </div>
       )}
       <div className="hdr">
-        {!vm.state.entry && <span className="clock">{vm.state.sharedStatus === 'local' ? t.sharedLocal : t.sharedConnected}</span>}
         {!vm.state.entry && <span className="clock">{hd.clock}</span>}
         <button
           className="seg"
